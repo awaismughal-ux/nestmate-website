@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roommate Matching — NestMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A0A0A',
+        'on-primary': '#FFFFFF',
+        'cream': '#FAEED1',
+        'on-cream': '#0A0A0A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0A0A0A',
+        'on-surface-muted': '#5C5648',
+        'sand': '#DED0B6',
+        'on-sand': '#0A0A0A',
+        'sand-tint': '#EFE6D5',
+        'on-sand-tint': '#0A0A0A',
+        'cream-tint': '#FDF7E7',
+        'on-cream-tint': '#0A0A0A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Global Navigation -->
+  <header class="bg-surface border-b border-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xl">
+        <a href="../index.html" class="flex items-center gap-sm text-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_work</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../search-results/SearchResults.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Find Housing</a>
+          <a href="../roommate-matching/RoommateMatching.html" class="font-label text-label-lg text-on-surface underline underline-offset-8 decoration-2 decoration-primary">Roommates</a>
+          <a href="../rent-splitting/RentSplittingDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Rent Split</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Saved</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="../owner-dashboard/OwnerDashboard.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">List Property</span>
+        </a>
+        <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-sand bg-surface text-on-surface flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+        <a href="../onboarding/SignUpOnboarding.html" aria-label="Student profile" class="w-10 h-10 rounded-full border border-sand bg-sand-tint text-on-surface flex items-center justify-center font-label text-label-md hover:bg-sand transition-colors duration-state-change shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-xl">
+    <!-- Header + Tabs -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Roommate matching</h1>
+        <p class="font-body text-body-md text-on-surface-muted mt-xs">Optional — match with students who fit your lifestyle, or skip anytime to book solo.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-sm self-start">
+        <button id="toggle-matching-btn" type="button" class="px-md py-2.5 rounded-lg border border-sand bg-surface text-on-surface font-label text-label-md hover:bg-sand-tint transition-colors duration-state-change">Pause matching</button>
+        <a href="../search-results/SearchResults.html" class="px-md py-2.5 rounded-lg bg-sand text-on-sand font-label text-label-md hover:bg-sand-tint transition-colors duration-state-change">Skip &amp; browse housing</a>
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Match tabs" class="inline-flex p-1 rounded-lg bg-surface border border-sand gap-1">
+          <button id="tab-matches" type="button" role="tab" aria-selected="true" class="px-md py-2 rounded-md bg-primary text-on-primary font-label text-label-lg">My Matches (14)</button>
+          <button id="tab-requests" type="button" role="tab" aria-selected="false" class="px-md py-2 rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg">Requests (3)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paused Matching State (Hidden by default) -->
+    <section id="matching-paused-banner" class="hidden bg-surface border border-sand rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+      <div>
+        <h2 class="font-title text-title-md text-on-surface">Roommate matching is paused</h2>
+        <p class="font-body text-body-md text-on-surface-muted mt-xs">Your profile is hidden from roommate suggestions. You can still browse and book housing solo anytime.</p>
+      </div>
+      <div class="flex items-center gap-sm shrink-0">
+        <button id="resume-matching-btn" type="button" class="px-md py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Turn matching back on</button>
+        <a href="../search-results/SearchResults.html" class="px-md py-2.5 rounded-lg border border-sand bg-surface text-on-surface font-label text-label-md hover:bg-sand-tint">Find housing</a>
+      </div>
+    </section>
+
+    <!-- Questionnaire Summary Strip -->
+    <section id="lifestyle-strip" class="bg-surface border border-sand rounded-lg p-lg">
+      <div class="flex flex-wrap items-center justify-between gap-sm mb-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Your lifestyle profile</h2>
+        <a href="../onboarding/SignUpOnboarding.html" class="font-label text-label-md text-on-surface underline underline-offset-4">Edit preferences</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-sm">
+        <div class="p-3 rounded-lg bg-cream-tint border border-sand">
+          <div class="font-label text-label-sm text-on-surface-muted">Sleep</div>
+          <div id="lp-sleep" class="font-label text-label-md text-on-surface mt-xs">11 PM – 7 AM</div>
+        </div>
+        <div class="p-3 rounded-lg bg-cream-tint border border-sand">
+          <div class="font-label text-label-sm text-on-surface-muted">Cleanliness</div>
+          <div id="lp-clean" class="font-label text-label-md text-on-surface mt-xs">Very tidy</div>
+        </div>
+        <div class="p-3 rounded-lg bg-cream-tint border border-sand">
+          <div class="font-label text-label-sm text-on-surface-muted">Study</div>
+          <div id="lp-study" class="font-label text-label-md text-on-surface mt-xs">Quiet evenings</div>
+        </div>
+        <div class="p-3 rounded-lg bg-cream-tint border border-sand">
+          <div class="font-label text-label-sm text-on-surface-muted">Smoking</div>
+          <div class="font-label text-label-md text-on-surface mt-xs">Non-smoker</div>
+        </div>
+        <div class="p-3 rounded-lg bg-cream-tint border border-sand">
+          <div class="font-label text-label-sm text-on-surface-muted">Guests</div>
+          <div class="font-label text-label-md text-on-surface mt-xs">Weekends only</div>
+        </div>
+        <div class="p-3 rounded-lg bg-cream-tint border border-sand">
+          <div class="font-label text-label-sm text-on-surface-muted">Budget</div>
+          <div id="lp-budget" class="font-label text-label-md tabular-nums text-on-surface mt-xs">PKR 10k–18k</div>
+        </div>
+        <div class="p-3 rounded-lg bg-cream-tint border border-sand">
+          <div class="font-label text-label-sm text-on-surface-muted">Major / Year</div>
+          <div id="lp-dept" class="font-label text-label-md text-on-surface mt-xs">UOL Student</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters Bar -->
+    <section class="flex flex-wrap items-center gap-md">
+      <select id="rm-gender-filter" class="px-md py-2.5 rounded-lg bg-surface border border-sand font-body text-body-md text-on-surface">
+        <option value="all">Any gender</option>
+        <option value="female">Female</option>
+        <option value="male">Male</option>
+      </select>
+      <select id="rm-campus-filter" class="px-md py-2.5 rounded-lg bg-surface border border-sand font-body text-body-md text-on-surface">
+        <option value="all">All 4 Lahore Campuses</option>
+        <option value="uol">University of Lahore</option>
+        <option value="comsats">COMSATS University Lahore</option>
+        <option value="green">Green International University</option>
+        <option value="superior">Superior University</option>
+      </select>
+      <select id="rm-budget-filter" class="px-md py-2.5 rounded-lg bg-surface border border-sand font-body text-body-md text-on-surface">
+        <option value="38000">Budget: Under PKR 38,000/mo</option>
+        <option value="30000">Budget: Under PKR 30,000/mo</option>
+      </select>
+    </section>
+
+    <!-- My Matches Panel -->
+    <section id="panel-matches" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+      <!-- Roommate Card 1 -->
+      <article data-gender="female" data-budget="30000" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-sand rounded-lg p-lg flex flex-col justify-between gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <img src="../images/avatar_priya.jpg" alt="Ayesha Tariq" class="w-14 h-14 rounded-full object-cover border border-sand">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Ayesha Tariq</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Data Science · UOL</p>
+            </div>
+          </div>
+          <!-- Circular Compatibility Ring (Black on Sand) -->
+          <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#DED0B6" stroke-width="5"></circle>
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#0A0A0A" stroke-width="5" stroke-dasharray="144.5" stroke-dashoffset="8.7" stroke-linecap="round"></circle>
+            </svg>
+            <span class="absolute font-label text-label-md tabular-nums text-on-surface">94%</span>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-on-surface-muted">Looking for a quiet twin or 2-seater room near UOL Gate 4 / Muhafiz Town. Tidy shared spaces and weekend study sessions.</p>
+        <div class="flex flex-wrap gap-xs">
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm">Early sleeper</span>
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm">Non-smoker</span>
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm tabular-nums">PKR 30,000/mo</span>
+        </div>
+        <footer class="flex items-center gap-sm pt-sm border-t border-sand">
+          <button type="button" class="connect-btn flex-1 py-2.5 px-md rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Connect</button>
+          <button type="button" class="skip-btn py-2.5 px-md rounded-lg border border-sand text-on-surface font-label text-label-lg hover:bg-sand-tint">Skip</button>
+        </footer>
+      </article>
+
+      <!-- Roommate Card 2 -->
+      <article data-gender="male" data-budget="32000" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-sand rounded-lg p-lg flex flex-col justify-between gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <img src="../images/avatar_liam.jpg" alt="Bilal Ahmed" class="w-14 h-14 rounded-full object-cover border border-sand">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Bilal Ahmed</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">BSCS · COMSATS</p>
+            </div>
+          </div>
+          <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#DED0B6" stroke-width="5"></circle>
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#0A0A0A" stroke-width="5" stroke-dasharray="144.5" stroke-dashoffset="15.9" stroke-linecap="round"></circle>
+            </svg>
+            <span class="absolute font-label text-label-md tabular-nums text-on-surface">89%</span>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-on-surface-muted">Studies at UOL Defence Road campus until 7 PM. Looking for a 2-seater in Khayaban-e-Ameen or Muhafiz Town.</p>
+        <div class="flex flex-wrap gap-xs">
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm">Tidy kitchen</span>
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm">No pets</span>
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm tabular-nums">PKR 32,000/mo</span>
+        </div>
+        <footer class="flex items-center gap-sm pt-sm border-t border-sand">
+          <button type="button" class="connect-btn flex-1 py-2.5 px-md rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Connect</button>
+          <button type="button" class="skip-btn py-2.5 px-md rounded-lg border border-sand text-on-surface font-label text-label-lg hover:bg-sand-tint">Skip</button>
+        </footer>
+      </article>
+
+      <!-- Roommate Card 3 -->
+      <article data-gender="male" data-budget="32000" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-sand rounded-lg p-lg flex flex-col justify-between gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <img src="../images/avatar_noah.jpg" alt="Hamza Raza" class="w-14 h-14 rounded-full object-cover border border-sand">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Hamza Raza</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Pharm-D · GIU / Superior</p>
+            </div>
+          </div>
+          <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#DED0B6" stroke-width="5"></circle>
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#0A0A0A" stroke-width="5" stroke-dasharray="144.5" stroke-dashoffset="20.2" stroke-linecap="round"></circle>
+            </svg>
+            <span class="absolute font-label text-label-md tabular-nums text-on-surface">86%</span>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-on-surface-muted">Already touring JK Group Of Hostels near UOL. Looking for one flatmate to split rent, mess, and fiber internet.</p>
+        <div class="flex flex-wrap gap-xs">
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm">Quiet hours</span>
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm">Morning runner</span>
+          <span class="px-2.5 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm tabular-nums">PKR 32,000/mo</span>
+        </div>
+        <footer class="flex items-center gap-sm pt-sm border-t border-sand">
+          <button type="button" class="connect-btn flex-1 py-2.5 px-md rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Connect</button>
+          <button type="button" class="skip-btn py-2.5 px-md rounded-lg border border-sand text-on-surface font-label text-label-lg hover:bg-sand-tint">Skip</button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- All Skipped Empty State (Hidden by default) -->
+    <section id="matches-empty-state" class="hidden bg-surface border border-sand rounded-lg p-xl text-center flex flex-col items-center gap-md">
+      <h2 class="font-title text-title-md text-on-surface">You&#39;ve reviewed all current matches</h2>
+      <p class="font-body text-body-md text-on-surface-muted max-w-md">No pressure to pick a roommate right now — you can browse housing solo or bring back skipped profiles anytime.</p>
+      <div class="flex flex-wrap items-center justify-center gap-sm">
+        <button id="reset-skipped-btn" type="button" class="px-md py-2.5 rounded-lg border border-sand bg-surface text-on-surface font-label text-label-md hover:bg-sand-tint">Show skipped profiles</button>
+        <a href="../search-results/SearchResults.html" class="px-md py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Browse housing</a>
+      </div>
+    </section>
+
+    <!-- Requests Panel (Hidden by default) -->
+    <section id="panel-requests" class="hidden grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <article class="bg-surface border border-sand rounded-lg p-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <img src="../images/avatar_priya.jpg" alt="Ayesha Tariq" class="w-12 h-12 rounded-full object-cover border border-sand">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Ayesha Tariq · 94% Match</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">Sent you a roommate request for Fatima Girls Hostel</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" class="req-accept-btn px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md">Accept</button>
+          <button type="button" class="req-decline-btn px-md py-2 rounded-lg border border-sand text-on-surface font-label text-label-md">Decline</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const tabMatches = document.getElementById('tab-matches');
+    const tabRequests = document.getElementById('tab-requests');
+    const panelMatches = document.getElementById('panel-matches');
+    const panelRequests = document.getElementById('panel-requests');
+    const matchesEmptyState = document.getElementById('matches-empty-state');
+    const pausedBanner = document.getElementById('matching-paused-banner');
+    const lifestyleStrip = document.getElementById('lifestyle-strip');
+    const toggleMatchingBtn = document.getElementById('toggle-matching-btn');
+    const resumeMatchingBtn = document.getElementById('resume-matching-btn');
+    const resetSkippedBtn = document.getElementById('reset-skipped-btn');
+    let matchingPaused = false;
+
+    function switchTab(active) {
+      if (matchingPaused) return;
+      const isMatches = active === 'matches';
+      panelMatches.classList.toggle('hidden', !isMatches);
+      panelRequests.classList.toggle('hidden', isMatches);
+      matchesEmptyState.classList.add('hidden');
+      tabMatches.className = isMatches
+        ? 'px-md py-2 rounded-md bg-primary text-on-primary font-label text-label-lg'
+        : 'px-md py-2 rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg';
+      tabRequests.className = !isMatches
+        ? 'px-md py-2 rounded-md bg-primary text-on-primary font-label text-label-lg'
+        : 'px-md py-2 rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg';
+    }
+    tabMatches.addEventListener('click', () => switchTab('matches'));
+    tabRequests.addEventListener('click', () => switchTab('requests'));
+
+    function setMatchingPaused(paused) {
+      matchingPaused = paused;
+      pausedBanner.classList.toggle('hidden', !paused);
+      lifestyleStrip.classList.toggle('hidden', paused);
+      panelMatches.classList.toggle('hidden', paused);
+      panelRequests.classList.add('hidden');
+      matchesEmptyState.classList.add('hidden');
+      toggleMatchingBtn.textContent = paused ? 'Resume matching' : 'Pause matching';
+    }
+    toggleMatchingBtn.addEventListener('click', () => setMatchingPaused(!matchingPaused));
+    resumeMatchingBtn.addEventListener('click', () => setMatchingPaused(false));
+
+    document.querySelectorAll('.connect-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const card = btn.closest('article');
+        const name = card ? card.querySelector('h3').textContent.trim() : '';
+        btn.textContent = 'Request sent';
+        btn.className = 'flex-1 py-2.5 px-md rounded-lg bg-sand text-on-sand font-label text-label-lg';
+        if (window.SupabaseClient && name) {
+          try {
+            await window.SupabaseClient.update('roommates', `name=eq.${encodeURIComponent(name)}`, { status: 'requested' });
+          } catch (err) { console.warn('Roommate update error:', err); }
+        }
+        if (window.NestMate) window.NestMate.toast('Connection request saved to Supabase');
+      });
+    });
+
+    const matchCards = Array.from(panelMatches.querySelectorAll('article'));
+    const genderFilter = document.getElementById('rm-gender-filter');
+    const campusFilter = document.getElementById('rm-campus-filter');
+    const budgetFilter = document.getElementById('rm-budget-filter');
+
+    function applyRoommateFilters() {
+      const g = genderFilter.value;
+      const c = campusFilter ? campusFilter.value : 'all';
+      const b = Number(budgetFilter.value);
+      let visible = 0;
+      matchCards.forEach(card => {
+        const cardTxt = (card.textContent || '').toLowerCase();
+        const okGender = g === 'all' || card.dataset.gender === g;
+        const okCampus = c === 'all' || cardTxt.includes(c) || (c === 'green' && cardTxt.includes('giu'));
+        const okBudget = Number(card.dataset.budget) <= b;
+        const skipped = card.dataset.skipped === 'true';
+        const show = okGender && okCampus && okBudget && !skipped;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      if (!matchingPaused && tabMatches.getAttribute('aria-selected') !== 'false') {
+        panelMatches.classList.toggle('hidden', visible === 0);
+        matchesEmptyState.classList.toggle('hidden', visible > 0);
+      }
+    }
+    genderFilter.addEventListener('change', applyRoommateFilters);
+    if (campusFilter) campusFilter.addEventListener('change', applyRoommateFilters);
+    budgetFilter.addEventListener('change', applyRoommateFilters);
+
+    document.querySelectorAll('.skip-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const card = btn.closest('article');
+        const name = card ? card.querySelector('h3').textContent.trim() : '';
+        card.dataset.skipped = 'true';
+        applyRoommateFilters();
+        if (window.SupabaseClient && name) {
+          try {
+            await window.SupabaseClient.update('roommates', `name=eq.${encodeURIComponent(name)}`, { status: 'skipped' });
+          } catch (err) { console.warn('Roommate skip error:', err); }
+        }
+      });
+    });
+
+    resetSkippedBtn.addEventListener('click', async () => {
+      matchCards.forEach(c => { delete c.dataset.skipped; });
+      applyRoommateFilters();
+      if (window.SupabaseClient) {
+        try {
+          await window.SupabaseClient.update('roommates', 'status=eq.skipped', { status: 'suggested' });
+        } catch (err) { console.warn('Reset skipped error:', err); }
+      }
+    });
+
+    document.querySelectorAll('.req-accept-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const actions = btn.parentElement;
+        actions.innerHTML = '<span class="px-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Connected</span>';
+        if (window.SupabaseClient) {
+          try {
+            await window.SupabaseClient.update('roommates', 'name=eq.Ayesha%20Tariq', { status: 'connected' });
+          } catch (err) { console.warn('Roommate accept error:', err); }
+        }
+        if (window.NestMate) window.NestMate.toast('Accepted roommate request');
+      });
+    });
+    document.querySelectorAll('.req-decline-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const card = btn.closest('article');
+        card.classList.add('hidden');
+        if (window.SupabaseClient) {
+          try {
+            await window.SupabaseClient.update('roommates', 'name=eq.Ayesha%20Tariq', { status: 'skipped' });
+          } catch (err) { console.warn('Roommate decline error:', err); }
+        }
+        if (window.NestMate) window.NestMate.toast('Request declined');
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.NestMate) {
+        const user = window.NestMate.getCurrentUser();
+        if (user) {
+          const sleepEl = document.getElementById('lp-sleep');
+          const cleanEl = document.getElementById('lp-clean');
+          const studyEl = document.getElementById('lp-study');
+          const budgetEl = document.getElementById('lp-budget');
+          const deptEl = document.getElementById('lp-dept');
+          if (sleepEl) sleepEl.textContent = user.sleep_schedule || 'Not set';
+          if (cleanEl) cleanEl.textContent = user.cleanliness || 'Not set';
+          if (studyEl) studyEl.textContent = user.study_habit || 'Not set';
+          if (budgetEl) budgetEl.textContent = (user.budget_range || '').replace(' / month', '') || 'PKR 10k–18k';
+          if (deptEl) deptEl.textContent = user.department_year || 'UOL Student';
+        }
+      }
+      if (!window.SupabaseClient) return;
+      try {
+        const rows = await window.SupabaseClient.select('roommates', 'select=*');
+        if (!Array.isArray(rows)) return;
+        rows.forEach(r => {
+          const card = matchCards.find(c => c.querySelector('h3')?.textContent.trim() === r.name);
+          if (!card) return;
+          if (r.status === 'skipped') card.dataset.skipped = 'true';
+          if (r.status === 'requested' || r.status === 'connected') {
+            const cBtn = card.querySelector('.connect-btn');
+            if (cBtn) {
+              cBtn.textContent = r.status === 'connected' ? 'Connected' : 'Request sent';
+              cBtn.className = 'flex-1 py-2.5 px-md rounded-lg bg-sand text-on-sand font-label text-label-lg';
+            }
+          }
+        });
+        applyRoommateFilters();
+      } catch (err) {
+        console.warn('Roommates Supabase sync fallback:', err);
+      }
+    });
+  </script>
+
+
+<script src="../assets/js/supabase.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NestMate — Find your home near campus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0A0A0A',
+            'on-primary': '#FFFFFF',
+            'cream': '#FAEED1',
+            'on-cream': '#0A0A0A',
+            'surface': '#FFFFFF',
+            'on-surface': '#0A0A0A',
+            'on-surface-muted': '#5C5648',
+            'sand': '#DED0B6',
+            'on-sand': '#0A0A0A',
+            'sand-tint': '#EFE6D5',
+            'on-sand-tint': '#0A0A0A',
+            'cream-tint': '#FDF7E7',
+            'on-cream-tint': '#0A0A0A',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            '3xl': '64px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '240ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #0A0A0A;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Global Navigation -->
+  <header class="bg-surface border-b border-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xl">
+        <a href="../index.html" class="flex items-center gap-sm text-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_work</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../search-results/SearchResults.html"
+            class="font-label text-label-lg text-on-surface hover:text-on-surface-muted transition-colors duration-state-change">Find
+            Housing</a>
+          <a href="../roommate-matching/RoommateMatching.html"
+            class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Roommates</a>
+          <a href="../rent-splitting/RentSplittingDashboard.html"
+            class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Rent
+            Split</a>
+          <a href="../student-dashboard/StudentDashboard.html"
+            class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Saved</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="../onboarding/SignUpOnboarding.html" data-component-id="button-nav-cta" data-component-type="button"
+          data-component-variant="primary"
+          class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Sign in</span>
+        </a>
+        <a href="../owner-dashboard/OwnerDashboard.html" data-component-id="button-nav-cta" data-component-type="button"
+          data-component-variant="primary"
+          class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">List Property</span>
+        </a>
+        <button type="button" aria-label="Notifications"
+          class="relative w-10 h-10 rounded-full border border-sand bg-surface text-on-surface flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot"
+            class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+        <a href="../onboarding/SignUpOnboarding.html" aria-label="Student profile" class="hidden w-10 h-10 rounded-full border border-sand bg-sand-tint text-on-surface flex items-center justify-center font-label text-label-md hover:bg-sand transition-colors duration-state-change shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="bg-cream border-b border-sand py-2xl md:py-3xl">
+      <div class="max-w-7xl mx-auto px-md md:px-xl">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-lg mb-xl">
+          <h1 data-design-text-token="display-lg"
+            class="font-display text-display-lg-mobile md:text-display-lg text-on-cream text-balance">
+            Find your home near campus
+          </h1>
+          <p data-design-text-token="body-lg"
+            class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+            Discover inspected student hostels and apartments within walking distance, match with compatible roommates,
+            and split monthly rent effortlessly.
+          </p>
+        </div>
+
+        <!-- White Search Bar -->
+        <form action="../search-results/SearchResults.html"
+          class="bg-surface border border-sand rounded-lg p-md md:p-lg max-w-5xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-md items-end">
+            <!-- University Dropdown -->
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">University</span>
+              <select name="university"
+                class="w-full px-md py-3 rounded-lg bg-surface text-on-surface border border-sand focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+                <option value="">All Campuses (70 Hostels)</option>
+                <option value="University of Lahore">University of Lahore</option>
+                <option value="COMSATS University Lahore">COMSATS University Lahore</option>
+                <option value="Green International University">Green International University</option>
+                <option value="Superior University">Superior University</option>
+              </select>
+            </label>
+
+            <!-- Budget Range Slider -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Max
+                  Budget</span>
+                <span id="budget-value" data-design-text-token="label-md"
+                  class="font-label text-label-md tabular-nums text-on-surface">PKR 35,000/mo</span>
+              </div>
+              <div class="h-12 px-md rounded-lg bg-surface border border-sand flex items-center">
+                <input id="budget-slider" name="budget" type="range" min="10000" max="50000" step="1000" value="35000"
+                  class="w-full h-1.5 bg-sand rounded-full appearance-none cursor-pointer">
+              </div>
+            </div>
+
+            <!-- Room Type -->
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Room type</span>
+              <select name="room"
+                class="w-full px-md py-3 rounded-lg bg-surface text-on-surface border border-sand focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+                <option>Any room type</option>
+                <option>Single room</option>
+                <option>Shared suite</option>
+                <option>Hostel bed</option>
+              </select>
+            </label>
+
+            <!-- Gender Preference -->
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Gender</span>
+              <select name="gender"
+                class="w-full px-md py-3 rounded-lg bg-surface text-on-surface border border-sand focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+                <option>Co-ed</option>
+                <option>Female only</option>
+                <option>Male only</option>
+              </select>
+            </label>
+
+            <!-- Black Search Button -->
+            <button type="submit" data-component-id="button-primary" data-component-type="button"
+              data-component-variant="primary"
+              class="w-full h-12 inline-flex items-center justify-center gap-sm px-lg rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Search</span>
+            </button>
+          </div>
+        </form>
+        <div class="mt-md flex justify-center">
+          <button type="button" onclick="window.NestMateChatbot && window.NestMateChatbot.open()"
+            class="inline-flex items-center gap-sm px-md py-2 rounded-full bg-surface border border-sand text-on-surface hover:bg-sand-tint transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>Or tell our Gemini Hostel AI your requirements</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Featured Verified Listings Carousel -->
+    <section class="bg-cream py-2xl">
+      <div class="max-w-7xl mx-auto px-md md:px-xl">
+        <div class="flex items-center justify-between gap-md mb-xl">
+          <div>
+            <h2 data-design-text-token="headline-lg"
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Featured verified listings
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-xs">70 verified hostels across UOL, COMSATS, Green International &amp; Superior University.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button id="carousel-prev" type="button" aria-label="Previous listings"
+              class="w-10 h-10 rounded-full bg-surface border border-sand flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+            </button>
+            <button id="carousel-next" type="button" aria-label="Next listings"
+              class="w-10 h-10 rounded-full bg-surface border border-sand flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="featured-carousel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-surface border border-sand rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-state-change flex flex-col">
+            <a href="../listing-detail/ListingDetail.html?property=fatima-girls-hostel"
+              class="relative block aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+              <img src="../images/hostels/fatima-girls-hostel.jpg" alt="Fatima Girls Hostel"
+                class="absolute inset-0 w-full h-full object-cover">
+            </a>
+            <div class="p-md flex flex-col gap-sm flex-1 justify-between">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <a href="../listing-detail/ListingDetail.html?property=fatima-girls-hostel"
+                    class="min-w-0 flex-1 font-title text-title-md text-on-surface hover:underline line-clamp-1">Fatima
+                    Girls Hostel</a>
+                  <span class="font-title text-title-md tabular-nums text-on-surface shrink-0">PKR 13,750/mo</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted truncate">3 min walk (0.2 km) to UOL</p>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-sand">
+                <span class="inline-flex items-center gap-xs font-label text-label-md tabular-nums text-on-surface">
+                  <span class="material-symbols-outlined filled text-[16px]">star</span> 4.8 (46)
+                </span>
+                <a href="../listing-detail/ListingDetail.html?property=fatima-girls-hostel"
+                  class="font-label text-label-md text-on-surface underline underline-offset-4">View suite</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-surface border border-sand rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-state-change flex flex-col">
+            <a href="../listing-detail/ListingDetail.html?property=university-view-girls-hostel"
+              class="relative block aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+              <img src="../images/hostels/university-view-girls-hostel.jpg" alt="University View Girls Hostel"
+                class="absolute inset-0 w-full h-full object-cover">
+            </a>
+            <div class="p-md flex flex-col gap-sm flex-1 justify-between">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <a href="../listing-detail/ListingDetail.html?property=university-view-girls-hostel"
+                    class="min-w-0 flex-1 font-title text-title-md text-on-surface hover:underline line-clamp-1">University
+                    View Girls Hostel</a>
+                  <span class="font-title text-title-md tabular-nums text-on-surface shrink-0">PKR 20,000/mo</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted truncate">4 min walk (0.3 km) to UOL</p>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-sand">
+                <span class="inline-flex items-center gap-xs font-label text-label-md tabular-nums text-on-surface">
+                  <span class="material-symbols-outlined filled text-[16px]">star</span> 4.7 (45)
+                </span>
+                <a href="../listing-detail/ListingDetail.html?property=university-view-girls-hostel"
+                  class="font-label text-label-md text-on-surface underline underline-offset-4">View suite</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-surface border border-sand rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-state-change flex flex-col">
+            <a href="../listing-detail/ListingDetail.html?property=jk-group-of-hostels"
+              class="relative block aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+              <img src="../images/hostels/jk-group-of-hostels.jpg" alt="JK Group Of Hostels"
+                class="absolute inset-0 w-full h-full object-cover">
+            </a>
+            <div class="p-md flex flex-col gap-sm flex-1 justify-between">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <a href="../listing-detail/ListingDetail.html?property=jk-group-of-hostels"
+                    class="min-w-0 flex-1 font-title text-title-md text-on-surface hover:underline line-clamp-1">JK
+                    Group Of Hostels</a>
+                  <span class="font-title text-title-md tabular-nums text-on-surface shrink-0">PKR 31,250/mo</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted truncate">6 min walk (0.5 km) to UOL</p>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-sand">
+                <span class="inline-flex items-center gap-xs font-label text-label-md tabular-nums text-on-surface">
+                  <span class="material-symbols-outlined filled text-[16px]">star</span> 4.8 (44)
+                </span>
+                <a href="../listing-detail/ListingDetail.html?property=jk-group-of-hostels"
+                  class="font-label text-label-md text-on-surface underline underline-offset-4">View suite</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-surface border border-sand rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-state-change flex flex-col">
+            <a href="../listing-detail/ListingDetail.html?property=khayaban-boys-hostel"
+              class="relative block aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+              <img src="../images/hostels/khayaban-boys-hostel.jpg" alt="Khayaban Boys Hostel"
+                class="absolute inset-0 w-full h-full object-cover">
+            </a>
+            <div class="p-md flex flex-col gap-sm flex-1 justify-between">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <a href="../listing-detail/ListingDetail.html?property=khayaban-boys-hostel"
+                    class="min-w-0 flex-1 font-title text-title-md text-on-surface hover:underline line-clamp-1">Khayaban
+                    Boys Hostel</a>
+                  <span class="font-title text-title-md tabular-nums text-on-surface shrink-0">PKR 12,000/mo</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted truncate">5 min ride (1.8 km) to UOL</p>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-sand">
+                <span class="inline-flex items-center gap-xs font-label text-label-md tabular-nums text-on-surface">
+                  <span class="material-symbols-outlined filled text-[16px]">star</span> 4.9 (43)
+                </span>
+                <a href="../listing-detail/ListingDetail.html?property=khayaban-boys-hostel"
+                  class="font-label text-label-md text-on-surface underline underline-offset-4">View suite</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface border-t border-sand py-xl">
+    <div
+      class="max-w-7xl mx-auto px-md md:px-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+      <div class="flex items-center gap-sm">
+        <span class="w-7 h-7 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">home_work</span>
+        </span>
+        <span class="font-title text-title-md text-on-surface">NestMate</span>
+        <span class="font-body text-body-sm text-on-surface-muted ml-sm">© 2026 NestMate Campus Housing</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg font-body text-body-sm text-on-surface-muted">
+        <a href="../search-results/SearchResults.html" class="hover:text-on-surface">Find Housing</a>
+        <a href="../roommate-matching/RoommateMatching.html" class="hover:text-on-surface">Roommates</a>
+        <a href="../rent-splitting/RentSplittingDashboard.html" class="hover:text-on-surface">Rent Split</a>
+        <a href="../owner-dashboard/OwnerDashboard.html" class="hover:text-on-surface">For Property Owners</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/uol_hostels.js"></script>
+  <script>
+    const slider = document.getElementById('budget-slider');
+    const budgetVal = document.getElementById('budget-value');
+    if (slider && budgetVal) {
+      slider.addEventListener('input', () => {
+        budgetVal.textContent = `PKR ${Number(slider.value).toLocaleString()}/mo`;
+      });
+    }
+    const carousel = document.getElementById('featured-carousel');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    function buildBalancedFeatured(list) {
+      const byUni = {};
+      (list || []).forEach(h => {
+        const u = h.university || 'University of Lahore';
+        (byUni[u] = byUni[u] || []).push(h);
+      });
+      const buckets = Object.values(byUni);
+      const out = [];
+      let round = 0;
+      while (out.length < 16 && buckets.some(b => round < b.length)) {
+        buckets.forEach(b => {
+          if (round < b.length && out.length < 16) out.push(b[round]);
+        });
+        round++;
+      }
+      return out;
+    }
+    let featuredPool = buildBalancedFeatured(window.UOL_HOSTELS || []);
+    let carouselPage = 0;
+
+    function renderFeaturedSlice() {
+      if (!carousel || !featuredPool.length) return;
+      const start = carouselPage * 4;
+      const slice = featuredPool.slice(start, start + 4);
+      carousel.innerHTML = slice.map(item => `
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-sand rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-state-change flex flex-col">
+          <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(item.slug)}" class="relative block aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+            <img src="${window.NestMate ? window.NestMate.resolveImg(item.image_path) : '../' + item.image_path}" alt="${item.title.trim()}" class="absolute inset-0 w-full h-full object-cover">
+          </a>
+          <div class="p-md flex flex-col gap-sm flex-1 justify-between">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-baseline justify-between gap-sm">
+                <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(item.slug)}" class="min-w-0 flex-1 font-title text-title-md text-on-surface hover:underline line-clamp-1">${item.title.trim()}</a>
+                <span class="font-title text-title-md tabular-nums text-on-surface shrink-0">PKR ${Number(item.monthly_rent).toLocaleString()}/mo</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted truncate">${item.walk_label.trim()}</p>
+              <p class="font-body text-body-sm text-on-surface-muted truncate tabular-nums">${item.owner_phone || '+92 300 4123456'}</p>
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-sand">
+              <span class="inline-flex items-center gap-xs font-label text-label-md tabular-nums text-on-surface">
+                <span class="material-symbols-outlined filled text-[16px]">star</span> ${item.rating} (${item.review_count})
+              </span>
+              <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(item.slug)}" class="font-label text-label-md text-on-surface underline underline-offset-4">View suite</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    if (carousel && prevBtn && nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(featuredPool.length / 4));
+        carouselPage = (carouselPage + 1) % totalPages;
+        renderFeaturedSlice();
+      });
+      prevBtn.addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(featuredPool.length / 4));
+        carouselPage = (carouselPage - 1 + totalPages) % totalPages;
+        renderFeaturedSlice();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderFeaturedSlice();
+      if (!window.SupabaseClient || !carousel) return;
+      try {
+        const rows = await window.SupabaseClient.select('listings', 'status=eq.Active&order=walk_minutes.asc&limit=40');
+        if (Array.isArray(rows) && rows.length) {
+          featuredPool = buildBalancedFeatured(rows);
+          carouselPage = 0;
+          renderFeaturedSlice();
+        }
+      } catch (err) {
+        console.warn('Landing Supabase sync fallback:', err);
+      }
+    });
+  </script>
+
+
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+
+</html>

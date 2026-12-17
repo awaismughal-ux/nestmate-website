@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent Splitting Dashboard — NestMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A0A0A',
+        'on-primary': '#FFFFFF',
+        'cream': '#FAEED1',
+        'on-cream': '#0A0A0A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0A0A0A',
+        'on-surface-muted': '#5C5648',
+        'sand': '#DED0B6',
+        'on-sand': '#0A0A0A',
+        'sand-tint': '#EFE6D5',
+        'on-sand-tint': '#0A0A0A',
+        'cream-tint': '#FDF7E7',
+        'on-cream-tint': '#0A0A0A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Global Navigation -->
+  <header class="bg-surface border-b border-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xl">
+        <a href="../index.html" class="flex items-center gap-sm text-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_work</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../search-results/SearchResults.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Find Housing</a>
+          <a href="../roommate-matching/RoommateMatching.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Roommates</a>
+          <a href="../rent-splitting/RentSplittingDashboard.html" class="font-label text-label-lg text-on-surface underline underline-offset-8 decoration-2 decoration-primary">Rent Split</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Saved</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="../owner-dashboard/OwnerDashboard.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">List Property</span>
+        </a>
+        <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-sand bg-surface text-on-surface flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+        <a href="../onboarding/SignUpOnboarding.html" aria-label="Student profile" class="w-10 h-10 rounded-full border border-sand bg-sand-tint text-on-surface flex items-center justify-center font-label text-label-md hover:bg-sand transition-colors duration-state-change shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-xl">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Rent &amp; bill splitting</h1>
+        <p class="font-body text-body-md text-on-surface-muted mt-xs">JK Hostels Suite 2B · UOL Defence Rd · December 2026 ledger (4 flatmates)</p>
+      </div>
+      <button id="reminder-btn" type="button" data-component-id="button-secondary-filled" data-component-type="button" data-component-variant="secondary" class="self-start inline-flex items-center gap-sm px-lg py-3 rounded-lg bg-sand text-on-sand hover:bg-sand-tint font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+        <span>Send reminder</span>
+      </button>
+    </div>
+
+    <!-- Summary Cards: You owe, You are owed, Monthly Total -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+      <div class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface-muted">You owe</span>
+        <span class="font-headline text-headline-lg-mobile tabular-nums text-on-surface">PKR 6,800</span>
+        <span class="font-body text-body-sm text-on-surface-muted">Electricity &amp; internet share due Dec 5</span>
+      </div>
+      <div class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface-muted">You are owed</span>
+        <span id="owed-amount" class="font-headline text-headline-lg-mobile tabular-nums text-on-surface">PKR 10,400</span>
+        <span class="font-body text-body-sm text-on-surface-muted">From Noah &amp; Liam for groceries &amp; gas</span>
+      </div>
+      <div class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface-muted">December household total</span>
+        <span id="household-total" class="font-headline text-headline-lg-mobile tabular-nums text-on-surface">PKR 152,000</span>
+        <span class="font-body text-body-sm text-on-surface-muted">Rent PKR 128,000 · Utilities PKR 14,500 · Groceries PKR 9,500</span>
+      </div>
+    </section>
+
+    <!-- Category Breakdown Bar + Donut Chart -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+      <!-- Donut Chart of Expense Categories -->
+      <div class="lg:col-span-5 bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Expense breakdown</h2>
+        <div class="flex flex-col sm:flex-row items-center gap-lg my-auto">
+          <svg viewBox="0 0 160 160" class="w-40 h-40 shrink-0" aria-label="Expense categories donut chart">
+            <circle cx="80" cy="80" r="56" fill="none" stroke="#FAEED1" stroke-width="24"></circle>
+            <!-- Rent ~84% -->
+            <circle cx="80" cy="80" r="56" fill="none" stroke="#0A0A0A" stroke-width="24" stroke-dasharray="295 352" transform="rotate(-90 80 80)"></circle>
+            <!-- Utilities ~10% -->
+            <circle cx="80" cy="80" r="56" fill="none" stroke="#5C5648" stroke-width="24" stroke-dasharray="35 352" stroke-dashoffset="-295" transform="rotate(-90 80 80)"></circle>
+            <!-- Groceries ~6% -->
+            <circle cx="80" cy="80" r="56" fill="none" stroke="#DED0B6" stroke-width="24" stroke-dasharray="22 352" stroke-dashoffset="-330" transform="rotate(-90 80 80)"></circle>
+            <text x="80" y="76" text-anchor="middle" fill="#0A0A0A" font-family="Inter" font-size="14" font-weight="700">PKR 152k</text>
+            <text x="80" y="94" text-anchor="middle" fill="#5C5648" font-family="Inter" font-size="11">December</text>
+          </svg>
+          <div class="flex flex-col gap-sm w-full">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-sm font-body text-body-md"><span class="w-3 h-3 rounded-full bg-primary"></span> Monthly rent</span>
+              <span class="font-label text-label-md tabular-nums">PKR 128,000</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-sm font-body text-body-md"><span class="w-3 h-3 rounded-full bg-on-surface-muted"></span> Utilities (Elec, Gas, Net, Water)</span>
+              <span class="font-label text-label-md tabular-nums">PKR 14,500</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-sm font-body text-body-md"><span class="w-3 h-3 rounded-full bg-sand"></span> Shared groceries</span>
+              <span class="font-label text-label-md tabular-nums">PKR 9,500</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Expense Form -->
+      <div class="lg:col-span-7 bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Add expense</h2>
+        <form id="add-expense-form" class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Category</span>
+            <select id="exp-category" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <option>Monthly Rent</option>
+              <option>Electricity</option>
+              <option>Gas</option>
+              <option>Internet</option>
+              <option>Water</option>
+              <option>Groceries</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Amount (PKR)</span>
+            <input id="exp-amount" type="number" placeholder="4000" step="100" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-md pt-xs">
+            <div class="flex items-center gap-md">
+              <label class="inline-flex items-center gap-xs font-body text-body-md"><input type="radio" name="split-mode" value="equal" checked class="border-sand text-primary focus:ring-primary"> Split equally (4)</label>
+              <label class="inline-flex items-center gap-xs font-body text-body-md"><input type="radio" name="split-mode" value="custom" class="border-sand text-primary focus:ring-primary"> Custom split</label>
+            </div>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-lg py-3 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Add expense</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Flatmates Table & Payment History Timeline -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+      <!-- Flatmates Table -->
+      <div class="lg:col-span-7 bg-surface border border-sand rounded-lg overflow-hidden">
+        <div class="p-lg border-b border-sand flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Flatmate shares</h2>
+          <span class="font-body text-body-sm text-on-surface-muted">Due Dec 5, 2026</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-sand bg-cream-tint">
+                <th class="py-3 px-lg font-label text-label-md text-on-surface-muted">Flatmate</th>
+                <th class="py-3 px-lg font-label text-label-md text-on-surface-muted">Share</th>
+                <th class="py-3 px-lg font-label text-label-md text-on-surface-muted">Due Date</th>
+                <th class="py-3 px-lg font-label text-label-md text-on-surface-muted">Status</th>
+              </tr>
+            </thead>
+            <tbody id="shares-tbody" class="divide-y divide-sand">
+              <tr>
+                <td class="py-md px-lg font-body text-body-md font-medium">Ayesha Tariq (You)</td>
+                <td class="py-md px-lg font-body text-body-md tabular-nums">PKR 38,000</td>
+                <td class="py-md px-lg font-body text-body-md text-on-surface-muted">Dec 5, 2026</td>
+                <td class="py-md px-lg"><span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr>
+                <td class="py-md px-lg font-body text-body-md font-medium">Zainab Fatima</td>
+                <td class="py-md px-lg font-body text-body-md tabular-nums">PKR 38,000</td>
+                <td class="py-md px-lg font-body text-body-md text-on-surface-muted">Dec 5, 2026</td>
+                <td class="py-md px-lg"><span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr>
+                <td class="py-md px-lg font-body text-body-md font-medium">Bilal Ahmed</td>
+                <td class="py-md px-lg font-body text-body-md tabular-nums">PKR 38,000</td>
+                <td class="py-md px-lg font-body text-body-md text-on-surface-muted">Dec 5, 2026</td>
+                <td class="py-md px-lg"><button type="button" class="status-toggle px-3 py-1 rounded-full bg-sand text-on-sand font-label text-label-md hover:bg-sand-tint">Pending</button></td>
+              </tr>
+              <tr>
+                <td class="py-md px-lg font-body text-body-md font-medium">Hamza Raza</td>
+                <td class="py-md px-lg font-body text-body-md tabular-nums">PKR 38,000</td>
+                <td class="py-md px-lg font-body text-body-md text-on-surface-muted">Dec 5, 2026</td>
+                <td class="py-md px-lg"><button type="button" class="status-toggle px-3 py-1 rounded-full bg-sand text-on-sand font-label text-label-md hover:bg-sand-tint">Pending</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Payment History Timeline -->
+      <div class="lg:col-span-5 bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Payment history</h2>
+        <ol id="history-timeline" class="flex flex-col gap-md border-l border-sand pl-md ml-sm">
+          <li class="relative">
+            <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">December Rent · Ayesha</span>
+              <span class="font-label text-label-md tabular-nums">PKR 32,000</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">Paid on Dec 1, 2026</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Fiber Internet · Zainab</span>
+              <span class="font-label text-label-md tabular-nums">PKR 3,000</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">Split equally · Nov 28, 2026</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-sand"></span>
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Kitchen &amp; Mess Groceries · Ayesha</span>
+              <span class="font-label text-label-md tabular-nums">PKR 5,400</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">Awaiting Bilal &amp; Hamza · Nov 25, 2026</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let totalAmount = 152000;
+    let owedAmount = 10400;
+    const totalEl = document.getElementById('household-total');
+    const owedEl = document.getElementById('owed-amount');
+    const sharesTbody = document.getElementById('shares-tbody');
+
+    const reminderBtn = document.getElementById('reminder-btn');
+    reminderBtn.addEventListener('click', () => {
+      reminderBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Reminder sent to 2 flatmates</span>';
+      if (window.NestMate) window.NestMate.toast('Payment reminder sent to Bilal & Hamza');
+    });
+
+    const expForm = document.getElementById('add-expense-form');
+    const timeline = document.getElementById('history-timeline');
+
+    function renderExpenseItem(exp) {
+      const li = document.createElement('li');
+      li.className = 'relative';
+      const isPending = (exp.note || '').toLowerCase().includes('awaiting');
+      li.innerHTML = `<span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full ${isPending ? 'bg-sand' : 'bg-primary'}"></span>
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface">${exp.category} · ${exp.paid_by || 'Maya'}</span>
+          <span class="font-label text-label-md tabular-nums">PKR ${Math.round(exp.amount).toLocaleString()}</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-muted">${exp.note || 'Split equally'}</p>`;
+      return li;
+    }
+
+    function bindShareToggles() {
+      document.querySelectorAll('.status-toggle').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const isPaid = btn.textContent.trim() === 'Paid';
+          const nextStatus = isPaid ? 'Pending' : 'Paid';
+          const row = btn.closest('tr');
+          const flatmateName = row ? row.children[0].textContent.trim() : '';
+          btn.textContent = nextStatus;
+          btn.className = nextStatus === 'Pending'
+            ? 'status-toggle px-3 py-1 rounded-full bg-sand text-on-sand font-label text-label-md hover:bg-sand-tint'
+            : 'status-toggle px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md';
+          if (window.SupabaseClient && flatmateName) {
+            try {
+              await window.SupabaseClient.update('flatmate_shares', `flatmate_name=eq.${encodeURIComponent(flatmateName)}`, { status: nextStatus });
+            } catch (err) { console.warn('Share update error:', err); }
+          }
+          if (window.NestMate) window.NestMate.toast(`Updated ${flatmateName} to ${nextStatus}`);
+        });
+      });
+    }
+
+    expForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('exp-category').value;
+      const amt = parseFloat(document.getElementById('exp-amount').value);
+      const splitMode = document.querySelector('input[name="split-mode"]:checked')?.value || 'equal';
+      if (!amt || amt <= 0) return;
+
+      const roundedAmt = Math.round(amt);
+      totalAmount += roundedAmt;
+      owedAmount += Math.round((roundedAmt * 3) / 4);
+      totalEl.textContent = `PKR ${totalAmount.toLocaleString()}`;
+      owedEl.textContent = `PKR ${owedAmount.toLocaleString()}`;
+
+      const curUser = window.NestMate ? window.NestMate.getCurrentUser() : null;
+      const newExp = {
+        category: cat,
+        amount: roundedAmt,
+        paid_by: curUser ? curUser.full_name.split(' ')[0] : 'Ayesha',
+        split_mode: splitMode,
+        note: `Split ${splitMode}ly · Added just now`,
+      };
+      timeline.prepend(renderExpenseItem(newExp));
+      document.getElementById('exp-amount').value = '';
+
+      if (window.SupabaseClient) {
+        try {
+          await window.SupabaseClient.insert('rent_expenses', newExp);
+        } catch (err) { console.warn('Expense insert error:', err); }
+      }
+      if (window.NestMate) window.NestMate.toast(`${cat} saved to Supabase ledger`);
+    });
+
+    bindShareToggles();
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!window.SupabaseClient) return;
+      try {
+        const [expenses, shares] = await Promise.all([
+          window.SupabaseClient.select('rent_expenses', 'order=created_at.desc'),
+          window.SupabaseClient.select('flatmate_shares', 'order=created_at.asc'),
+        ]);
+        if (Array.isArray(expenses) && expenses.length) {
+          timeline.innerHTML = '';
+          expenses.forEach(exp => timeline.appendChild(renderExpenseItem(exp)));
+          const extra = expenses.slice(3).reduce((acc, x) => acc + Number(x.amount || 0), 0);
+          totalAmount = 152000 + extra;
+          owedAmount = 10400 + Math.round((extra * 3) / 4);
+          totalEl.textContent = `PKR ${totalAmount.toLocaleString()}`;
+          owedEl.textContent = `PKR ${owedAmount.toLocaleString()}`;
+        }
+        if (Array.isArray(shares) && shares.length && sharesTbody) {
+          sharesTbody.innerHTML = shares.map(s => `
+            <tr>
+              <td class="py-md px-lg font-body text-body-md font-medium">${s.flatmate_name}</td>
+              <td class="py-md px-lg font-body text-body-md tabular-nums">PKR ${Number(s.share_amount).toLocaleString()}</td>
+              <td class="py-md px-lg font-body text-body-md text-on-surface-muted">${s.due_date}</td>
+              <td class="py-md px-lg"><button type="button" class="status-toggle px-3 py-1 rounded-full ${s.status === 'Paid' ? 'bg-primary text-on-primary' : 'bg-sand text-on-sand hover:bg-sand-tint'} font-label text-label-md">${s.status}</button></td>
+            </tr>
+          `).join('');
+          bindShareToggles();
+        }
+      } catch (err) {
+        console.warn('RentSplitting Supabase sync fallback:', err);
+      }
+    });
+  </script>
+
+
+<script src="../assets/js/supabase.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

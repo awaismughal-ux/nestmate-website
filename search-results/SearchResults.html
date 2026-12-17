@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results — NestMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A0A0A',
+        'on-primary': '#FFFFFF',
+        'cream': '#FAEED1',
+        'on-cream': '#0A0A0A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0A0A0A',
+        'on-surface-muted': '#5C5648',
+        'sand': '#DED0B6',
+        'on-sand': '#0A0A0A',
+        'sand-tint': '#EFE6D5',
+        'on-sand-tint': '#0A0A0A',
+        'cream-tint': '#FDF7E7',
+        'on-cream-tint': '#0A0A0A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Global Navigation -->
+  <header class="bg-surface border-b border-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xl">
+        <a href="../index.html" class="flex items-center gap-sm text-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_work</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../search-results/SearchResults.html" class="font-label text-label-lg text-on-surface underline underline-offset-8 decoration-2 decoration-primary">Find Housing</a>
+          <a href="../roommate-matching/RoommateMatching.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Roommates</a>
+          <a href="../rent-splitting/RentSplittingDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Rent Split</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Saved</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="../owner-dashboard/OwnerDashboard.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">List Property</span>
+        </a>
+        <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-sand bg-surface text-on-surface flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+        <a href="../onboarding/SignUpOnboarding.html" aria-label="Student profile" class="w-10 h-10 rounded-full border border-sand bg-sand-tint text-on-surface flex items-center justify-center font-label text-label-md hover:bg-sand transition-colors duration-state-change shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl">
+    <!-- Top Header & Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+      <div>
+        <h1 id="search-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Hostels near Lahore campuses</h1>
+        <p id="results-count" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-xs tabular-nums">70 verified hostels across UOL, COMSATS, Green International &amp; Superior University</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-sm">
+        <label class="inline-flex items-center gap-sm bg-surface border border-sand rounded-lg px-md py-2">
+          <span class="font-label text-label-md text-on-surface-muted">Sort by</span>
+          <select id="sort-select" class="border-0 bg-transparent p-0 pr-6 font-label text-label-md text-on-surface focus:ring-0">
+            <option value="distance">Closest to UOL</option>
+            <option value="rating">Highest rated</option>
+            <option value="price">Price: Low to high</option>
+          </select>
+        </label>
+        <!-- List / Map Toggle -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Results view" class="inline-flex p-1 rounded-lg bg-surface border border-sand gap-1">
+          <button id="btn-list-view" type="button" role="tab" aria-selected="true" class="inline-flex items-center gap-xs px-md py-1.5 rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+            <span>List</span>
+          </button>
+          <button id="btn-map-view" type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-xs px-md py-1.5 rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">map</span>
+            <span>Map</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Left Sidebar Filters -->
+      <aside class="lg:col-span-3 bg-surface border border-sand rounded-lg p-lg flex flex-col gap-lg">
+        <div class="flex items-center justify-between pb-sm border-b border-sand">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Filters</h2>
+          <button id="reset-filters-btn" type="button" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Reset all</button>
+        </div>
+
+        <!-- University Campus Filter -->
+        <div class="flex flex-col gap-xs">
+          <label for="filter-university" class="font-label text-label-md text-on-surface">University campus</label>
+          <select id="filter-university" class="w-full px-3 py-2 rounded-lg bg-surface text-on-surface border border-sand focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-sm">
+            <option value="all">All 4 Campuses (70)</option>
+            <option value="University of Lahore">University of Lahore</option>
+            <option value="COMSATS University Lahore">COMSATS University Lahore</option>
+            <option value="Green International University">Green International University</option>
+            <option value="Superior University">Superior University</option>
+          </select>
+        </div>
+
+        <!-- Distance from campus -->
+        <div class="flex flex-col gap-xs pt-sm border-t border-sand">
+          <span class="font-label text-label-md text-on-surface">Distance to campus</span>
+          <label class="flex items-center gap-sm font-body text-body-md text-on-surface"><input type="radio" name="dist" value="6" class="border-sand text-primary focus:ring-primary"> Under 6 min walk</label>
+          <label class="flex items-center gap-sm font-body text-body-md text-on-surface"><input type="radio" name="dist" value="14" class="border-sand text-primary focus:ring-primary"> Under 14 min commute</label>
+          <label class="flex items-center gap-sm font-body text-body-md text-on-surface"><input type="radio" name="dist" value="30" checked class="border-sand text-primary focus:ring-primary"> All nearby (up to 8 km)</label>
+        </div>
+
+        <!-- Price range -->
+        <div class="flex flex-col gap-xs pt-sm border-t border-sand">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">Max monthly rent</span>
+            <span id="filter-budget-label" class="font-label text-label-md tabular-nums text-on-surface-muted">Up to PKR 45k</span>
+          </div>
+          <input id="filter-budget-slider" type="range" min="10000" max="50000" step="1000" value="45000" class="w-full h-1.5 bg-sand rounded-full accent-primary">
+        </div>
+
+        <!-- Room Type -->
+        <div class="flex flex-col gap-xs pt-sm border-t border-sand">
+          <span class="font-label text-label-md text-on-surface">Room type</span>
+          <label class="flex items-center gap-sm font-body text-body-md text-on-surface"><input type="checkbox" value="single" checked class="filter-room rounded border-sand text-primary focus:ring-primary"> Single room</label>
+          <label class="flex items-center gap-sm font-body text-body-md text-on-surface"><input type="checkbox" value="shared" checked class="filter-room rounded border-sand text-primary focus:ring-primary"> Shared suite</label>
+          <label class="flex items-center gap-sm font-body text-body-md text-on-surface"><input type="checkbox" value="hostel" checked class="filter-room rounded border-sand text-primary focus:ring-primary"> Hostel bed</label>
+        </div>
+
+        <!-- Amenities -->
+        <div class="flex flex-col gap-xs pt-sm border-t border-sand">
+          <span class="font-label text-label-md text-on-surface">Amenities</span>
+          <div class="grid grid-cols-2 gap-xs font-body text-body-sm text-on-surface">
+            <label class="flex items-center gap-xs"><input type="checkbox" value="wifi" checked class="filter-amenity rounded border-sand text-primary focus:ring-primary"> WiFi</label>
+            <label class="flex items-center gap-xs"><input type="checkbox" value="mess" class="filter-amenity rounded border-sand text-primary focus:ring-primary"> Mess / Food</label>
+            <label class="flex items-center gap-xs"><input type="checkbox" value="laundry" class="filter-amenity rounded border-sand text-primary focus:ring-primary"> Laundry</label>
+            <label class="flex items-center gap-xs"><input type="checkbox" value="ac" class="filter-amenity rounded border-sand text-primary focus:ring-primary"> AC</label>
+            <label class="flex items-center gap-xs"><input type="checkbox" value="backup" class="filter-amenity rounded border-sand text-primary focus:ring-primary"> Backup power</label>
+            <label class="flex items-center gap-xs"><input type="checkbox" value="security" class="filter-amenity rounded border-sand text-primary focus:ring-primary"> 24/7 Security</label>
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="flex flex-col gap-xs pt-sm border-t border-sand">
+          <span class="font-label text-label-md text-on-surface">Gender</span>
+          <div class="flex flex-wrap gap-xs" id="gender-filter-group">
+            <button type="button" data-gender="all" class="gender-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+            <button type="button" data-gender="female" class="gender-pill px-3 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-md">Female</button>
+            <button type="button" data-gender="male" class="gender-pill px-3 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-md">Male</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Results Area -->
+      <section class="lg:col-span-9 flex flex-col gap-lg">
+        <!-- List View -->
+        <div id="list-view-panel" class="grid grid-cols-1 md:grid-cols-2 gap-lg"></div>
+
+        <div id="no-results-box" class="hidden bg-surface border border-sand rounded-lg p-xl text-center flex flex-col items-center gap-md">
+          <h2 class="font-title text-title-md text-on-surface">No properties match those filters</h2>
+          <p class="font-body text-body-md text-on-surface-muted">Try raising your monthly budget or clearing one of the amenity filters.</p>
+          <button id="empty-reset-btn" type="button" class="px-md py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md">Reset all filters</button>
+        </div>
+
+        <!-- Map View Panel (Hidden by default) -->
+        <div id="map-view-panel" class="hidden bg-surface border border-sand rounded-lg p-lg">
+          <div class="relative h-[460px] rounded-lg bg-cream-tint border border-sand overflow-hidden flex items-center justify-center">
+            <svg viewBox="0 0 800 460" class="w-full h-full" aria-label="Campus housing map">
+              <rect width="800" height="460" fill="#FDF7E7"></rect>
+              <path d="M0 140 H800 M0 280 H800 M220 0 V460 M520 0 V460" stroke="#DED0B6" stroke-width="2"></path>
+              <rect x="250" y="160" width="240" height="100" rx="12" fill="#EFE6D5" stroke="#DED0B6" stroke-width="1.5"></rect>
+              <text x="370" y="215" text-anchor="middle" fill="#0A0A0A" font-family="Inter" font-size="14" font-weight="600">University of Lahore (Defence Rd)</text>
+            </svg>
+            <a href="../listing-detail/ListingDetail.html?property=fatima-girls-hostel" class="absolute top-14 left-24 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">PKR 13,750 · Fatima Girls</a>
+            <a href="../listing-detail/ListingDetail.html?property=university-view-girls-hostel" class="absolute top-28 right-24 px-3 py-1.5 rounded-full bg-surface border border-sand text-on-surface font-label text-label-md tabular-nums">PKR 20,000 · University View</a>
+            <a href="../listing-detail/ListingDetail.html?property=jk-group-of-hostels" class="absolute bottom-28 left-32 px-3 py-1.5 rounded-full bg-surface border border-sand text-on-surface font-label text-label-md tabular-nums">PKR 31,250 · JK Group</a>
+            <a href="../listing-detail/ListingDetail.html?property=khayaban-boys-hostel" class="absolute bottom-14 right-32 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">PKR 12,000 · Khayaban Boys</a>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Pagination" class="flex items-center justify-between pt-md border-t border-sand">
+          <span id="pagination-summary" class="font-body text-body-sm text-on-surface-muted tabular-nums">Showing 1–12 of 30 verified hostels</span>
+          <div id="pagination-controls" class="flex items-center gap-xs">
+            <button id="page-prev" type="button" class="px-3 py-1.5 rounded-lg border border-sand bg-surface text-on-surface hover:bg-sand-tint font-label text-label-md disabled:opacity-40" disabled>Prev</button>
+            <div id="page-numbers" class="flex items-center gap-xs"></div>
+            <button id="page-next" type="button" class="px-3 py-1.5 rounded-lg border border-sand bg-surface text-on-surface hover:bg-sand-tint font-label text-label-md disabled:opacity-40">Next</button>
+          </div>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/js/uol_hostels.js"></script>
+  <script>
+    const listBtn = document.getElementById('btn-list-view');
+    const mapBtn = document.getElementById('btn-map-view');
+    const listPanel = document.getElementById('list-view-panel');
+    const mapPanel = document.getElementById('map-view-panel');
+    const noResultsBox = document.getElementById('no-results-box');
+    const resultsCount = document.getElementById('results-count');
+    const searchHeading = document.getElementById('search-heading');
+    const universityFilter = document.getElementById('filter-university');
+    const sortSelect = document.getElementById('sort-select');
+    const budgetSlider = document.getElementById('filter-budget-slider');
+    const budgetLabel = document.getElementById('filter-budget-label');
+    const roomCheckboxes = Array.from(document.querySelectorAll('.filter-room'));
+    const amenityCheckboxes = Array.from(document.querySelectorAll('.filter-amenity'));
+    const genderPills = Array.from(document.querySelectorAll('.gender-pill'));
+    const pagePrev = document.getElementById('page-prev');
+    const pageNext = document.getElementById('page-next');
+    const pageNumbers = document.getElementById('page-numbers');
+    const pageSummary = document.getElementById('pagination-summary');
+
+    let allListings = Array.isArray(window.UOL_HOSTELS) ? window.UOL_HOSTELS : [];
+    let savedSlugs = ['fatima-girls-hostel', 'khayaban-boys-hostel'];
+    let activeGender = 'all';
+    let currentPage = 1;
+    const PAGE_SIZE = 12;
+
+    function bindSaveHearts() {
+      document.querySelectorAll('.save-heart-btn').forEach(btn => {
+        const id = btn.dataset.saveId;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        icon.classList.toggle('filled', savedSlugs.includes(id));
+        btn.onclick = async () => {
+          const nowSaved = await window.NestMate.toggleSavedSlug(id);
+          if (nowSaved && !savedSlugs.includes(id)) savedSlugs.push(id);
+          if (!nowSaved) savedSlugs = savedSlugs.filter(s => s !== id);
+          icon.classList.toggle('filled', nowSaved);
+          window.NestMate.toast(nowSaved ? 'Saved to Supabase housing list' : 'Removed from saved listings');
+        };
+      });
+    }
+
+    function renderAmenityChips(amenities) {
+      const labels = {
+        wifi: ['wifi', 'WiFi'],
+        laundry: ['local_laundry_service', 'Laundry'],
+        security: ['shield', 'Security'],
+        mess: ['restaurant', 'Mess'],
+        backup: ['bolt', 'Backup'],
+        ac: ['ac_unit', 'AC'],
+      };
+      return (amenities || ['wifi']).slice(0, 3).map(a => {
+        const pair = labels[a] || ['check', a];
+        return `<span class="inline-flex items-center gap-xs font-body text-body-sm"><span class="material-symbols-outlined text-[16px]">${pair[0]}</span> ${pair[1]}</span>`;
+      }).join('');
+    }
+
+    function genderLabel(g) {
+      if (g === 'female') return 'Girls';
+      if (g === 'male') return 'Boys';
+      return 'Co-ed';
+    }
+
+    function renderCards(items) {
+      listPanel.innerHTML = items.map(item => {
+        const cleanTitle = (item.title || '').replace(/\s+/g, ' ').trim();
+        const cleanWalk = (item.walk_label || '').replace(/\s+/g, ' ').trim();
+        const cleanAddr = (item.address || '').replace(/\s+/g, ' ').trim();
+        return `
+        <article data-id="${item.slug}" class="listing-card bg-surface border border-sand rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-state-change flex flex-col">
+          <div class="relative aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+            <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(item.slug)}" class="block absolute inset-0">
+              <img src="${window.NestMate ? window.NestMate.resolveImg(item.image_path) : '../' + item.image_path}" alt="${cleanTitle}" loading="lazy" class="w-full h-full object-cover">
+            </a>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">${genderLabel(item.gender_policy)}</span>
+            <button type="button" data-save-id="${item.slug}" aria-label="Save ${cleanTitle}" class="save-heart-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface border border-sand flex items-center justify-center text-on-surface hover:bg-sand-tint">
+              <span class="material-symbols-outlined ${savedSlugs.includes(item.slug) ? 'filled' : ''} text-[18px]">favorite</span>
+            </button>
+          </div>
+          <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(item.slug)}" class="min-w-0 flex-1 font-title text-title-md text-on-surface hover:underline line-clamp-1">${cleanTitle}</a>
+                <span class="font-title text-title-md tabular-nums text-on-surface shrink-0">PKR ${Number(item.monthly_rent).toLocaleString()}/mo</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted mt-xs tabular-nums truncate">${cleanWalk}</p>
+              <p class="font-body text-body-sm text-on-surface-muted truncate mt-xs">${cleanAddr}</p>
+              <p class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface tabular-nums mt-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">call</span>
+                <span>${item.owner_phone || '+92 300 4123456'}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-md text-on-surface-muted">
+              ${renderAmenityChips(item.amenities)}
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-sand">
+              <span class="inline-flex items-center gap-xs font-label text-label-md tabular-nums text-on-surface">
+                <span class="material-symbols-outlined filled text-[16px]">star</span> ${item.rating} (${item.review_count} reviews)
+              </span>
+              <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(item.slug)}" class="px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md">Inspect suite</a>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+      bindSaveHearts();
+    }
+
+    function setView(mode) {
+      const isList = mode === 'list';
+      listPanel.classList.toggle('hidden', !isList);
+      mapPanel.classList.toggle('hidden', isList);
+      listBtn.setAttribute('aria-selected', isList);
+      mapBtn.setAttribute('aria-selected', !isList);
+      listBtn.className = isList
+        ? 'inline-flex items-center gap-xs px-md py-1.5 rounded-md bg-primary text-on-primary font-label text-label-md'
+        : 'inline-flex items-center gap-xs px-md py-1.5 rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-md';
+      mapBtn.className = !isList
+        ? 'inline-flex items-center gap-xs px-md py-1.5 rounded-md bg-primary text-on-primary font-label text-label-md'
+        : 'inline-flex items-center gap-xs px-md py-1.5 rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-md';
+    }
+    listBtn.addEventListener('click', () => setView('list'));
+    mapBtn.addEventListener('click', () => setView('map'));
+
+    function applyFiltersAndSort(resetPage = false) {
+      if (resetPage) currentPage = 1;
+      const selectedUniversity = universityFilter ? universityFilter.value : 'all';
+      const maxDistRadio = document.querySelector('input[name="dist"]:checked');
+      const maxWalk = maxDistRadio ? Number(maxDistRadio.value) : 30;
+      const maxBudget = Number(budgetSlider.value);
+      budgetLabel.textContent = `Up to PKR ${Math.round(maxBudget / 1000)}k`;
+
+      const selectedRooms = roomCheckboxes.filter(c => c.checked).map(c => c.value);
+      const selectedAmenities = amenityCheckboxes.filter(c => c.checked).map(c => c.value);
+
+      const filtered = allListings.filter(item => {
+        const price = Number(item.monthly_rent);
+        const walk = Number(item.walk_minutes);
+        const rooms = item.room_types || [];
+        const amenities = item.amenities || [];
+        const gender = item.gender_policy || 'all';
+        const itemUni = (item.university || '').toLowerCase();
+
+        const matchUni = selectedUniversity === 'all' || itemUni === selectedUniversity.toLowerCase();
+        const matchDist = walk <= maxWalk;
+        const matchPrice = price <= maxBudget;
+        const matchRoom = selectedRooms.length === 0 || selectedRooms.some(r => rooms.includes(r));
+        const matchAmenities = selectedAmenities.every(a => amenities.includes(a));
+        const matchGender = activeGender === 'all' || gender === 'all' || gender === activeGender;
+        return matchUni && matchDist && matchPrice && matchRoom && matchAmenities && matchGender;
+      });
+
+      const sortMode = sortSelect.value;
+      filtered.sort((a, b) => {
+        if (sortMode === 'price') return Number(a.monthly_rent) - Number(b.monthly_rent);
+        if (sortMode === 'distance') return Number(a.walk_minutes) - Number(b.walk_minutes);
+        return Number(b.rating) - Number(a.rating);
+      });
+
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      renderCards(pageItems);
+      const uniSuffix = selectedUniversity === 'all' ? 'across UOL, COMSATS, Green International & Superior' : `near ${selectedUniversity}`;
+      resultsCount.textContent = `${total} verified ${total === 1 ? 'hostel' : 'hostels'} ${uniSuffix}`;
+      noResultsBox.classList.toggle('hidden', total > 0);
+
+      // Update pagination UI
+      const showStart = total === 0 ? 0 : start + 1;
+      const showEnd = Math.min(start + PAGE_SIZE, total);
+      pageSummary.textContent = `Showing ${showStart}–${showEnd} of ${total} hostels`;
+      pagePrev.disabled = currentPage <= 1;
+      pageNext.disabled = currentPage >= totalPages;
+      pageNumbers.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+        <button type="button" data-page="${p}" class="page-num-btn w-9 h-9 rounded-lg ${p === currentPage ? 'bg-primary text-on-primary' : 'border border-sand bg-surface text-on-surface hover:bg-sand-tint'} font-label text-label-md tabular-nums">${p}</button>
+      `).join('');
+      pageNumbers.querySelectorAll('.page-num-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPage = Number(btn.dataset.page);
+          applyFiltersAndSort(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    pagePrev.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        applyFiltersAndSort(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    pageNext.addEventListener('click', () => {
+      currentPage++;
+      applyFiltersAndSort(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function resetAllFilters() {
+      if (universityFilter) universityFilter.value = 'all';
+      document.querySelector('input[name="dist"][value="30"]').checked = true;
+      budgetSlider.value = '45000';
+      roomCheckboxes.forEach(c => (c.checked = true));
+      amenityCheckboxes.forEach(c => (c.checked = c.value === 'wifi'));
+      activeGender = 'all';
+      genderPills.forEach(p => {
+        const isAll = p.dataset.gender === 'all';
+        p.className = isAll
+          ? 'gender-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md'
+          : 'gender-pill px-3 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-md';
+      });
+      applyFiltersAndSort(true);
+    }
+
+    if (universityFilter) universityFilter.addEventListener('change', () => applyFiltersAndSort(true));
+    document.querySelectorAll('input[name="dist"]').forEach(r => r.addEventListener('change', () => applyFiltersAndSort(true)));
+    budgetSlider.addEventListener('input', () => applyFiltersAndSort(true));
+    roomCheckboxes.forEach(c => c.addEventListener('change', () => applyFiltersAndSort(true)));
+    amenityCheckboxes.forEach(c => c.addEventListener('change', () => applyFiltersAndSort(true)));
+    sortSelect.addEventListener('change', () => applyFiltersAndSort(true));
+    document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+    document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+    genderPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeGender = pill.dataset.gender;
+        genderPills.forEach(p => {
+          p.className = p === pill
+            ? 'gender-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'gender-pill px-3 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-md';
+        });
+        applyFiltersAndSort(true);
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('university')) {
+      const rawUni = params.get('university').toLowerCase();
+      let matchedUni = 'all';
+      if (rawUni.includes('comsats')) matchedUni = 'COMSATS University Lahore';
+      else if (rawUni.includes('green')) matchedUni = 'Green International University';
+      else if (rawUni.includes('superior')) matchedUni = 'Superior University';
+      else if (rawUni.includes('lahore') || rawUni.includes('uol')) matchedUni = 'University of Lahore';
+      if (universityFilter) universityFilter.value = matchedUni;
+      searchHeading.textContent = matchedUni === 'all' ? 'Hostels near Lahore campuses' : `Hostels near ${matchedUni}`;
+    }
+    if (params.get('budget')) {
+      budgetSlider.value = params.get('budget');
+    }
+    if (params.get('walk')) {
+      const walkVal = Number(params.get('walk'));
+      const radios = Array.from(document.querySelectorAll('input[name="dist"]'));
+      const pick = radios.find(r => Number(r.value) >= walkVal) || radios[radios.length - 1];
+      if (pick) pick.checked = true;
+    }
+    if (params.get('amenities')) {
+      const reqAm = params.get('amenities').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+      amenityCheckboxes.forEach(c => {
+        c.checked = reqAm.includes(c.value);
+      });
+    }
+    if (params.get('room') && params.get('room') !== 'Any room type') {
+      const r = params.get('room').toLowerCase();
+      roomCheckboxes.forEach(c => {
+        c.checked = r.includes(c.value);
+      });
+    }
+    if (params.get('gender')) {
+      const g = params.get('gender').toLowerCase();
+      if (g.includes('female')) activeGender = 'female';
+      else if (g.includes('male')) activeGender = 'male';
+      else activeGender = 'all';
+      genderPills.forEach(p => {
+        p.className = p.dataset.gender === activeGender
+          ? 'gender-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md'
+          : 'gender-pill px-3 py-1 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-md';
+      });
+    }
+
+    applyFiltersAndSort(true);
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!window.SupabaseClient || !window.NestMate) return;
+      try {
+        const [rows, saved] = await Promise.all([
+          window.SupabaseClient.select('listings', 'status=eq.Active&order=walk_minutes.asc'),
+          window.NestMate.getSavedSlugs(),
+        ]);
+        if (Array.isArray(rows) && rows.length) allListings = rows;
+        if (Array.isArray(saved)) savedSlugs = saved;
+        applyFiltersAndSort(false);
+      } catch (err) {
+        console.warn('SearchResults Supabase sync fallback:', err);
+      }
+    });
+  </script>
+
+
+<script src="../assets/js/supabase.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

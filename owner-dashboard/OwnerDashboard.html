@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard — NestMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A0A0A',
+        'on-primary': '#FFFFFF',
+        'cream': '#FAEED1',
+        'on-cream': '#0A0A0A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0A0A0A',
+        'on-surface-muted': '#5C5648',
+        'sand': '#DED0B6',
+        'on-sand': '#0A0A0A',
+        'sand-tint': '#EFE6D5',
+        'on-sand-tint': '#0A0A0A',
+        'cream-tint': '#FDF7E7',
+        'on-cream-tint': '#0A0A0A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Global Navigation -->
+  <header class="bg-surface border-b border-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xl">
+        <a href="../index.html" class="flex items-center gap-sm text-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_work</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../search-results/SearchResults.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Find Housing</a>
+          <a href="../roommate-matching/RoommateMatching.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Roommates</a>
+          <a href="../rent-splitting/RentSplittingDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Rent Split</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Saved</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="../owner-dashboard/OwnerDashboard.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">List Property</span>
+        </a>
+        <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-sand bg-surface text-on-surface flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+        <a href="../onboarding/SignUpOnboarding.html" aria-label="Student profile" class="w-10 h-10 rounded-full border border-sand bg-sand-tint text-on-surface flex items-center justify-center font-label text-label-md hover:bg-sand transition-colors duration-state-change shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-xl">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Property owner dashboard</h1>
+        <p id="od-owner-subtitle" class="font-body text-body-md text-on-surface-muted mt-xs">Managing student hostels around University of Lahore (Defence Rd)</p>
+      </div>
+      <button id="add-listing-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="self-start inline-flex items-center gap-sm px-lg py-3 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span>Add new listing</span>
+      </button>
+    </div>
+
+    <!-- Views & Inquiry Stats -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+      <div class="bg-surface border border-sand rounded-lg p-lg">
+        <span class="font-label text-label-md text-on-surface-muted">Total listing views (30d)</span>
+        <div class="font-headline text-headline-lg-mobile tabular-nums text-on-surface mt-xs">1,842</div>
+        <span class="font-body text-body-sm text-on-surface-muted">+14% vs last month</span>
+      </div>
+      <div class="bg-surface border border-sand rounded-lg p-lg">
+        <span class="font-label text-label-md text-on-surface-muted">Active student inquiries</span>
+        <div class="font-headline text-headline-lg-mobile tabular-nums text-on-surface mt-xs">24</div>
+        <span class="font-body text-body-sm text-on-surface-muted">5 awaiting reply</span>
+      </div>
+      <div class="bg-surface border border-sand rounded-lg p-lg">
+        <span class="font-label text-label-md text-on-surface-muted">Overall occupancy</span>
+        <div class="font-headline text-headline-lg-mobile tabular-nums text-on-surface mt-xs">92%</div>
+        <span class="font-body text-body-sm text-on-surface-muted">22 of 24 beds filled</span>
+      </div>
+    </section>
+
+    <!-- Listings Table + Occupancy Chart -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+      <!-- Listings Table -->
+      <div class="lg:col-span-7 bg-surface border border-sand rounded-lg overflow-hidden flex flex-col">
+        <div class="px-lg py-md border-b border-sand flex items-center justify-between gap-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Your listings</h2>
+          <span id="listings-count-pill" class="px-2.5 py-0.5 rounded-full bg-sand-tint border border-sand font-label text-label-sm text-on-surface-muted">3 hostels</span>
+        </div>
+        <div class="max-h-[336px] overflow-y-auto overflow-x-hidden">
+          <table class="w-full table-fixed text-left border-collapse">
+            <thead class="sticky top-0 z-10 bg-cream-tint border-b border-sand">
+              <tr>
+                <th class="w-[46%] py-2.5 pl-lg pr-sm font-label text-label-md text-on-surface-muted">Property</th>
+                <th class="w-[24%] py-2.5 px-sm font-label text-label-md text-on-surface-muted">Phone</th>
+                <th class="w-[17%] py-2.5 px-sm font-label text-label-md text-on-surface-muted">Status</th>
+                <th class="w-[13%] py-2.5 pl-sm pr-lg font-label text-label-md text-on-surface-muted text-right">Page</th>
+              </tr>
+            </thead>
+            <tbody id="owner-listings-tbody" class="divide-y divide-sand">
+              <tr>
+                <td class="py-3 pl-lg pr-sm font-body text-body-md font-medium truncate">Loading verified hostel listings…</td>
+                <td class="py-3 px-sm font-body text-body-sm tabular-nums text-on-surface-muted truncate">+92 337 4979325</td>
+                <td class="py-3 px-sm"><span class="inline-block px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Active</span></td>
+                <td class="py-3 pl-sm pr-lg text-right"><a href="../listing-detail/ListingDetail.html?property=fatima-girls-hostel" class="font-label text-label-md text-on-surface underline underline-offset-4">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Occupancy Chart (Black & Sand bars) -->
+      <div class="lg:col-span-5 bg-surface border border-sand rounded-lg p-lg flex flex-col justify-between gap-md">
+        <div class="flex items-start justify-between gap-sm">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Occupancy by month</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">2026 academic semester</p>
+          </div>
+          <div class="flex items-center gap-sm pt-1 shrink-0">
+            <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-muted"><span class="w-2.5 h-2.5 rounded-full bg-sand inline-block"></span>Summer</span>
+            <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>Peak</span>
+          </div>
+        </div>
+        <div class="flex-1 flex flex-col justify-end">
+          <div class="grid grid-cols-6 gap-sm items-end h-56 pt-sm border-b border-sand pb-xs">
+            <div class="flex flex-col items-center gap-xs h-full justify-end">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-muted">68%</span>
+              <div class="w-full rounded-t-sm bg-sand" style="height: 62%"></div>
+              <span class="font-label text-label-sm text-on-surface-muted">Jul</span>
+            </div>
+            <div class="flex flex-col items-center gap-xs h-full justify-end">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-muted">82%</span>
+              <div class="w-full rounded-t-sm bg-sand" style="height: 75%"></div>
+              <span class="font-label text-label-sm text-on-surface-muted">Aug</span>
+            </div>
+            <div class="flex flex-col items-center gap-xs h-full justify-end">
+              <span class="font-label text-label-sm tabular-nums text-on-surface">96%</span>
+              <div class="w-full rounded-t-sm bg-primary" style="height: 88%"></div>
+              <span class="font-label text-label-sm text-on-surface">Sep</span>
+            </div>
+            <div class="flex flex-col items-center gap-xs h-full justify-end">
+              <span class="font-label text-label-sm tabular-nums text-on-surface">96%</span>
+              <div class="w-full rounded-t-sm bg-primary" style="height: 88%"></div>
+              <span class="font-label text-label-sm text-on-surface">Oct</span>
+            </div>
+            <div class="flex flex-col items-center gap-xs h-full justify-end">
+              <span class="font-label text-label-sm tabular-nums text-on-surface">92%</span>
+              <div class="w-full rounded-t-sm bg-primary" style="height: 84%"></div>
+              <span class="font-label text-label-sm text-on-surface">Nov</span>
+            </div>
+            <div class="flex flex-col items-center gap-xs h-full justify-end">
+              <span class="font-label text-label-sm tabular-nums text-on-surface">92%</span>
+              <div class="w-full rounded-t-sm bg-primary" style="height: 84%"></div>
+              <span class="font-label text-label-sm text-on-surface">Dec</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-sm font-body text-body-sm text-on-surface-muted">
+            <span>Semester avg: <strong class="text-on-surface font-semibold">88%</strong></span>
+            <span>Peak: <strong class="text-on-surface font-semibold">96% (Sep–Oct)</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiries Inbox -->
+    <section class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+      <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Inquiries inbox</h2>
+      <div id="owner-inquiries-list" class="divide-y divide-sand">
+        <div class="py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <div class="flex items-center gap-md">
+            <img src="../images/avatar_maya.jpg" alt="Ayesha Tariq" class="w-10 h-10 rounded-full object-cover border border-sand">
+            <div>
+              <div class="font-title text-title-md text-on-surface">Ayesha Tariq · Fatima Girls Hostel</div>
+              <p class="font-body text-body-sm text-on-surface-muted">Requested an in-person visit near UOL Defence Rd on Thursday at 3:30 PM.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" data-student="Ayesha Tariq" class="owner-reply-btn px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md">Reply</button>
+          </div>
+        </div>
+        <div class="pt-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <div class="flex items-center gap-md">
+            <img src="../images/avatar_liam.jpg" alt="Bilal Ahmed" class="w-10 h-10 rounded-full object-cover border border-sand">
+            <div>
+              <div class="font-title text-title-md text-on-surface">Bilal Ahmed · Khayaban Boys Hostel</div>
+              <p class="font-body text-body-sm text-on-surface-muted">Asked if 2-seater shared room with mess is available for spring semester.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" data-student="Bilal Ahmed" class="owner-reply-btn px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md">Reply</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Add Listing Modal -->
+  <dialog id="add-listing-dialog" class="rounded-lg border border-sand bg-surface text-on-surface p-lg w-full max-w-lg max-h-[90vh] overflow-y-auto backdrop:bg-primary/40">
+    <form id="add-listing-form" method="dialog" class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-sm text-on-surface">Post hostel listing</h3>
+        <button type="button" id="close-add-listing" aria-label="Close" class="w-8 h-8 rounded-full border border-sand flex items-center justify-center hover:bg-sand-tint">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Hostel Photo Upload -->
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Hostel picture</span>
+        <label class="p-md rounded-lg border border-dashed border-sand bg-cream-tint flex flex-col items-center justify-center gap-xs cursor-pointer hover:bg-sand-tint transition-colors duration-state-change">
+          <img id="new-prop-preview" src="" alt="Hostel preview" class="hidden w-full h-36 object-cover rounded-sm border border-sand mb-xs">
+          <span id="new-prop-upload-icon" class="material-symbols-outlined text-[24px] text-on-surface">add_photo_alternate</span>
+          <span id="new-prop-upload-label" class="font-label text-label-md text-on-surface">Upload hostel photo</span>
+          <span class="font-body text-body-sm text-on-surface-muted">JPG, PNG, or WEBP up to 10 MB</span>
+          <input id="new-prop-image" type="file" accept="image/*" class="hidden">
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Hostel name</span>
+        <input id="new-prop-name" type="text" required placeholder="Al-Noor Student Residence" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Nearest university</span>
+        <select id="new-prop-university" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+          <option value="University of Lahore">University of Lahore</option>
+          <option value="COMSATS University Lahore">COMSATS University Lahore</option>
+          <option value="Green International University">Green International University</option>
+          <option value="Superior University">Superior University</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Location / street address</span>
+        <input id="new-prop-address" type="text" required placeholder="162-B Muhafiz Town Phase 2, Defence Rd, Lahore" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">Monthly rent (PKR)</span>
+          <input id="new-prop-rent" type="number" required placeholder="18000" min="5000" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md tabular-nums">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">Minutes to UOL</span>
+          <input id="new-prop-walk" type="number" required value="5" min="1" max="45" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md tabular-nums">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">Gender</span>
+          <select id="new-prop-gender" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+            <option value="all">Co-ed</option>
+            <option value="female">Girls only</option>
+            <option value="male">Boys only</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">Room type</span>
+          <select id="new-prop-room" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+            <option value="shared">2-Seater Shared</option>
+            <option value="hostel">3-Seater Hostel Bed</option>
+            <option value="single">1-Seater Single Room</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">Contact phone number</span>
+          <input id="new-prop-phone" type="tel" required placeholder="+92 300 4123456" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md tabular-nums">
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Amenities</span>
+        <div class="grid grid-cols-3 gap-xs font-body text-body-sm">
+          <label class="flex items-center gap-xs"><input type="checkbox" value="wifi" checked class="new-prop-amenity rounded border-sand text-primary focus:ring-primary"> WiFi</label>
+          <label class="flex items-center gap-xs"><input type="checkbox" value="mess" checked class="new-prop-amenity rounded border-sand text-primary focus:ring-primary"> Mess</label>
+          <label class="flex items-center gap-xs"><input type="checkbox" value="laundry" class="new-prop-amenity rounded border-sand text-primary focus:ring-primary"> Laundry</label>
+          <label class="flex items-center gap-xs"><input type="checkbox" value="ac" class="new-prop-amenity rounded border-sand text-primary focus:ring-primary"> AC</label>
+          <label class="flex items-center gap-xs"><input type="checkbox" value="backup" checked class="new-prop-amenity rounded border-sand text-primary focus:ring-primary"> UPS/Gen</label>
+          <label class="flex items-center gap-xs"><input type="checkbox" value="security" checked class="new-prop-amenity rounded border-sand text-primary focus:ring-primary"> Security</label>
+        </div>
+      </div>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Hostel information &amp; details</span>
+        <textarea id="new-prop-desc" rows="3" required placeholder="Describe rooms, mess meals, security timings, transport, and utilities included..." class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md"></textarea>
+      </label>
+
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" id="cancel-add-listing" class="px-md py-2.5 rounded-lg border border-sand font-label text-label-md hover:bg-sand-tint">Cancel</button>
+        <button id="publish-listing-btn" type="submit" class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Publish hostel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reply Modal -->
+  <dialog id="reply-dialog" class="rounded-lg border border-sand bg-surface text-on-surface p-lg w-full max-w-md backdrop:bg-primary/40">
+    <form id="reply-form" method="dialog" class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h3 id="reply-dialog-title" class="font-headline text-headline-sm text-on-surface">Reply to student</h3>
+        <button type="button" id="close-reply-dialog" aria-label="Close" class="w-8 h-8 rounded-full border border-sand flex items-center justify-center hover:bg-sand-tint">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Message</span>
+        <textarea id="reply-text" rows="3" required placeholder="Yes, Thursday at 3:30 PM works great. Door code is 4820#." class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md"></textarea>
+      </label>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" id="cancel-reply-dialog" class="px-md py-2.5 rounded-lg border border-sand font-label text-label-md hover:bg-sand-tint">Cancel</button>
+        <button type="submit" class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Send reply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/uol_hostels.js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    const addDialog = document.getElementById('add-listing-dialog');
+    const listingsBody = document.getElementById('owner-listings-tbody');
+    const inquiriesList = document.getElementById('owner-inquiries-list');
+    const imgInput = document.getElementById('new-prop-image');
+    const imgPreview = document.getElementById('new-prop-preview');
+    const imgIcon = document.getElementById('new-prop-upload-icon');
+    const imgLabel = document.getElementById('new-prop-upload-label');
+    const publishBtn = document.getElementById('publish-listing-btn');
+
+    document.getElementById('add-listing-btn').addEventListener('click', () => addDialog.showModal());
+    document.getElementById('close-add-listing').addEventListener('click', () => addDialog.close());
+    document.getElementById('cancel-add-listing').addEventListener('click', () => addDialog.close());
+
+    if (imgInput) {
+      imgInput.addEventListener('change', () => {
+        if (imgInput.files && imgInput.files[0]) {
+          const f = imgInput.files[0];
+          imgLabel.textContent = f.name;
+          imgPreview.src = URL.createObjectURL(f);
+          imgPreview.classList.remove('hidden');
+          imgIcon.classList.add('hidden');
+        }
+      });
+    }
+
+    function compressImageFallback(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function statusBadgeClass(st) {
+      if (st === 'Active') return 'bg-primary text-on-primary';
+      if (st === 'Pending') return 'bg-sand text-on-sand';
+      return 'bg-sand-tint text-on-sand-tint border border-sand';
+    }
+
+    function renderListingRow(l) {
+      const thumb = window.NestMate ? window.NestMate.resolveImg(l.image_path) : `../${l.image_path}`;
+      const addrShort = (l.address || '').replace(/\s+/g, ' ').trim();
+      return `
+        <tr>
+          <td class="py-3 pl-lg pr-sm overflow-hidden">
+            <div class="flex items-center gap-sm min-w-0">
+              <img src="${thumb}" alt="${l.title}" class="w-10 h-10 rounded-sm object-cover border border-sand shrink-0">
+              <div class="min-w-0 flex-1">
+                <div class="font-body text-body-md font-medium text-on-surface truncate">${l.title}</div>
+                <div class="font-body text-body-sm text-on-surface-muted truncate">${addrShort} · PKR ${Number(l.monthly_rent).toLocaleString()}/mo</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-sm font-body text-body-sm tabular-nums text-on-surface-muted truncate">${l.owner_phone || '+92 300 4123456'}</td>
+          <td class="py-3 px-sm"><span class="inline-block px-2.5 py-0.5 rounded-full ${statusBadgeClass(l.status)} font-label text-label-sm">${l.status}</span></td>
+          <td class="py-3 pl-sm pr-lg text-right whitespace-nowrap">
+            <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(l.slug)}" class="font-label text-label-md text-on-surface underline underline-offset-4">View</a>
+          </td>
+        </tr>
+      `;
+    }
+
+    document.getElementById('add-listing-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('new-prop-name').value.trim();
+      const university = document.getElementById('new-prop-university')?.value || 'University of Lahore';
+      const address = document.getElementById('new-prop-address').value.trim();
+      const rent = Number(document.getElementById('new-prop-rent').value) || 18000;
+      const walk = Number(document.getElementById('new-prop-walk').value) || 5;
+      const gender = document.getElementById('new-prop-gender').value;
+      const room = document.getElementById('new-prop-room').value;
+      const phone = document.getElementById('new-prop-phone').value.trim();
+      const desc = document.getElementById('new-prop-desc').value.replace(/\s+/g, ' ').trim();
+      const amenities = Array.from(document.querySelectorAll('.new-prop-amenity:checked')).map(c => c.value);
+      if (!name || !address || !phone || !desc) return;
+
+      publishBtn.disabled = true;
+      publishBtn.textContent = 'Publishing...';
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now().toString().slice(-4);
+      let imagePath = 'images/hostels/fatima-girls-hostel.jpg';
+      if (imgInput && imgInput.files && imgInput.files[0]) {
+        const file = imgInput.files[0];
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+        try {
+          imagePath = await window.SupabaseClient.uploadImage('hostel-images', `${slug}.${ext}`, file);
+        } catch (uploadErr) {
+          console.warn('Storage upload fallback to data URL:', uploadErr);
+          imagePath = await compressImageFallback(file);
+        }
+      }
+
+      const curUser = window.NestMate ? window.NestMate.getCurrentUser() : null;
+      const ownerName = curUser ? curUser.full_name : `${name.split(' ')[0]} Management`;
+      const ownerEmail = curUser ? curUser.email : '';
+      const walkLabel = walk <= 6 ? `${walk} min walk to UOL` : `${walk} min ride to UOL`;
+
+      const row = {
+        slug,
+        title: name,
+        address,
+        description: desc,
+        university,
+        monthly_rent: rent,
+        suite_base_rent: rent * 2,
+        walk_minutes: walk,
+        walk_label: walkLabel,
+        room_types: [room],
+        amenities: amenities.length ? amenities : ['wifi'],
+        gender_policy: gender,
+        rating: 4.8,
+        review_count: 1,
+        views_count: 1,
+        inquiries_count: 0,
+        status: 'Active',
+        image_path: imagePath,
+        owner_name: ownerName,
+        owner_phone: phone,
+        owner_email: ownerEmail,
+      };
+
+      try {
+        if (window.SupabaseClient) {
+          await window.SupabaseClient.insert('listings', row);
+        }
+        listingsBody.insertAdjacentHTML('afterbegin', renderListingRow(row));
+        const countPill = document.getElementById('listings-count-pill');
+        if (countPill) countPill.textContent = `${listingsBody.querySelectorAll('tr').length} hostels`;
+        document.getElementById('add-listing-form').reset();
+        if (imgPreview) { imgPreview.classList.add('hidden'); imgPreview.src = ''; }
+        if (imgIcon) imgIcon.classList.remove('hidden');
+        if (imgLabel) imgLabel.textContent = 'Upload hostel photo';
+        addDialog.close();
+        if (window.NestMate) window.NestMate.toast(`${name} published with photo & phone contact!`);
+      } catch (err) {
+        console.warn('Owner listing insert error:', err);
+        if (window.NestMate) window.NestMate.toast('Error saving listing to Supabase');
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = 'Publish hostel';
+      }
+    });
+
+    const replyDialog = document.getElementById('reply-dialog');
+    let activeReplyBtn = null;
+    function bindReplyButtons() {
+      document.querySelectorAll('.owner-reply-btn').forEach(btn => {
+        btn.onclick = () => {
+          activeReplyBtn = btn;
+          document.getElementById('reply-dialog-title').textContent = `Reply to ${btn.dataset.student}`;
+          replyDialog.showModal();
+        };
+      });
+    }
+    bindReplyButtons();
+
+    document.getElementById('close-reply-dialog').addEventListener('click', () => replyDialog.close());
+    document.getElementById('cancel-reply-dialog').addEventListener('click', () => replyDialog.close());
+    document.getElementById('reply-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const replyVal = document.getElementById('reply-text').value.trim();
+      if (activeReplyBtn) {
+        const msgId = activeReplyBtn.dataset.msgId;
+        const container = activeReplyBtn.closest('.py-sm, .pt-md');
+        activeReplyBtn.textContent = 'Replied';
+        activeReplyBtn.className = 'px-md py-2 rounded-full bg-sand text-on-sand font-label text-label-md';
+        if (container && replyVal) {
+          const replyEl = document.createElement('p');
+          replyEl.className = 'font-body text-body-sm text-on-surface mt-xs';
+          replyEl.textContent = `Your reply: ${replyVal}`;
+          container.querySelector('.min-w-0')?.appendChild(replyEl);
+        }
+        if (window.SupabaseClient && msgId) {
+          try {
+            await window.SupabaseClient.update('messages', `id=eq.${encodeURIComponent(msgId)}`, { replied: true, reply_text: replyVal });
+          } catch (err) { console.warn('Reply update error:', err); }
+        }
+      }
+      document.getElementById('reply-text').value = '';
+      replyDialog.close();
+      if (window.NestMate) window.NestMate.toast('Reply saved to website inbox');
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.NestMate) {
+        const user = window.NestMate.getCurrentUser();
+        const sub = document.getElementById('od-owner-subtitle');
+        if (user && sub) {
+          sub.textContent = `${user.full_name} (${user.email}) · Property Owner around ${user.university}`;
+        }
+      }
+      if (Array.isArray(window.UOL_HOSTELS) && window.UOL_HOSTELS.length && listingsBody) {
+        listingsBody.innerHTML = window.UOL_HOSTELS.map(renderListingRow).join('');
+        const countPill = document.getElementById('listings-count-pill');
+        if (countPill) countPill.textContent = `${window.UOL_HOSTELS.length} hostels`;
+      }
+      if (!window.SupabaseClient) return;
+      try {
+        const [listings, msgs] = await Promise.all([
+          window.SupabaseClient.select('listings', 'order=created_at.desc'),
+          window.SupabaseClient.select('messages', 'order=created_at.desc&limit=10'),
+        ]);
+        if (Array.isArray(listings) && listings.length && listingsBody) {
+          listingsBody.innerHTML = listings.map(renderListingRow).join('');
+          const countPill = document.getElementById('listings-count-pill');
+          if (countPill) countPill.textContent = `${listings.length} hostels`;
+        }
+        if (Array.isArray(msgs) && msgs.length && inquiriesList) {
+          inquiriesList.innerHTML = msgs.map(m => {
+            const initials = window.NestMate ? window.NestMate.getInitials(m.sender_name) : 'ST';
+            return `
+            <div class="py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-10 h-10 rounded-full bg-sand-tint border border-sand flex items-center justify-center font-label text-label-md text-on-surface shrink-0">${initials}</div>
+                <div class="min-w-0">
+                  <div class="font-title text-title-md text-on-surface truncate">${m.sender_name} · ${m.listing_title}</div>
+                  <p class="font-body text-body-sm text-on-surface-muted">${m.body}</p>
+                  ${m.reply_text ? `<p class="font-body text-body-sm text-on-surface mt-xs">Your reply: ${m.reply_text}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                ${m.replied
+                  ? '<span class="px-md py-2 rounded-full bg-sand text-on-sand font-label text-label-md">Replied</span>'
+                  : `<button type="button" data-msg-id="${m.id}" data-student="${m.sender_name}" class="owner-reply-btn px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md">Reply</button>`}
+              </div>
+            </div>
+          `;
+          }).join('');
+          bindReplyButtons();
+        }
+      } catch (err) {
+        console.warn('OwnerDashboard Supabase sync fallback:', err);
+      }
+    });
+  </script>
+</body></html>

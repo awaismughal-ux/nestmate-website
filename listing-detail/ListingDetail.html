@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Details — NestMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A0A0A',
+        'on-primary': '#FFFFFF',
+        'cream': '#FAEED1',
+        'on-cream': '#0A0A0A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0A0A0A',
+        'on-surface-muted': '#5C5648',
+        'sand': '#DED0B6',
+        'on-sand': '#0A0A0A',
+        'sand-tint': '#EFE6D5',
+        'on-sand-tint': '#0A0A0A',
+        'cream-tint': '#FDF7E7',
+        'on-cream-tint': '#0A0A0A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Global Navigation -->
+  <header class="bg-surface border-b border-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xl">
+        <a href="../index.html" class="flex items-center gap-sm text-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_work</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../search-results/SearchResults.html" class="font-label text-label-lg text-on-surface underline underline-offset-8 decoration-2 decoration-primary">Find Housing</a>
+          <a href="../roommate-matching/RoommateMatching.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Roommates</a>
+          <a href="../rent-splitting/RentSplittingDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Rent Split</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Saved</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="../owner-dashboard/OwnerDashboard.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">List Property</span>
+        </a>
+        <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-sand bg-surface text-on-surface flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+        <a href="../onboarding/SignUpOnboarding.html" aria-label="Student profile" class="w-10 h-10 rounded-full border border-sand bg-sand-tint text-on-surface flex items-center justify-center font-label text-label-md hover:bg-sand transition-colors duration-state-change shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl">
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-xs font-body text-body-sm text-on-surface-muted mb-lg">
+      <a href="../search-results/SearchResults.html" class="hover:text-on-surface">Search results</a>
+      <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+      <span id="prop-breadcrumb" class="text-on-surface">Fatima Girls Hostel</span>
+    </div>
+
+    <!-- Image Gallery -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-md mb-xl">
+      <div class="relative md:col-span-2 aspect-[4/3] md:aspect-auto md:h-[380px] rounded-lg overflow-hidden border border-sand bg-surface">
+        <img id="prop-hero-img" src="../images/hostels/fatima-girls-hostel.jpg" alt="Fatima Girls Hostel" class="absolute inset-0 w-full h-full object-cover">
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-1 gap-md md:h-[380px]">
+        <div class="relative rounded-lg overflow-hidden border border-sand bg-surface h-[180px] md:h-full">
+          <img src="../images/hostels/university-view-girls-hostel.jpg" alt="Student twin room" class="absolute inset-0 w-full h-full object-cover">
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-sand bg-surface h-[180px] md:h-full">
+          <img src="../images/hostels/jk-group-of-hostels.jpg" alt="Shared accommodation interior" class="absolute inset-0 w-full h-full object-cover">
+        </div>
+      </div>
+      <div class="relative rounded-lg overflow-hidden border border-sand bg-surface h-[200px] md:h-[380px]">
+        <img src="../images/hostels/khayaban-boys-hostel.jpg" alt="Exterior building view" class="absolute inset-0 w-full h-full object-cover">
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Left Content Column -->
+      <div class="lg:col-span-8 flex flex-col gap-xl">
+        <!-- Title & Expandable Verified Section -->
+        <section class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-start justify-between gap-md">
+            <div>
+              <div class="flex items-center gap-sm mb-xs">
+                <span class="inline-flex items-center gap-xs px-3 py-1 rounded-full bg-primary text-on-primary">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md">Verified</span>
+                </span>
+                <span id="prop-rating" class="inline-flex items-center gap-xs font-label text-label-md tabular-nums text-on-surface">
+                  <span class="material-symbols-outlined filled text-[16px]">star</span> 4.9 (42 reviews)
+                </span>
+              </div>
+              <h1 id="prop-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Fatima Girls Hostel</h1>
+              <p id="prop-address" class="font-body text-body-md text-on-surface-muted mt-xs">UOL Campus, Defence Road, Lahore</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <div id="prop-price" class="font-headline text-headline-md tabular-nums text-on-surface">PKR 13,750<span class="font-body text-body-md text-on-surface-muted">/mo</span></div>
+              <div class="font-body text-body-sm text-on-surface-muted">WiFi, UPS backup &amp; water included</div>
+            </div>
+          </div>
+          <p id="prop-description" class="font-body text-body-md text-on-surface-muted leading-relaxed">Female student hostel located at UOL Campus, Defence Road, Lahore (0.2 km from University of Lahore Defence Road campus). Offers 2-seater shared / 3–4 seater beds starting from PKR 13,750/mo with high-speed WiFi, UPS/generator backup, and 24/7 CCTV security.</p>
+          <div class="pt-sm border-t border-sand">
+            <button id="verified-toggle-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-xs font-label text-label-md text-on-surface hover:text-on-surface-muted">
+              <span>Inspect NestMate verification report</span>
+              <span id="verified-chevron" class="material-symbols-outlined text-[18px] transition-transform duration-state-change">expand_more</span>
+            </button>
+            <div id="verified-details" class="hidden mt-sm p-md rounded-lg bg-cream-tint border border-sand font-body text-body-sm text-on-surface-muted">
+              In-person safety &amp; utilities audit completed Nov 2026: 24/7 keycard entry, smoke detectors tested, 320 Mbps fiber verified, and owner ID verified.
+            </div>
+          </div>
+        </section>
+
+        <!-- Amenities Grid -->
+        <section class="bg-surface border border-sand rounded-lg p-lg">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mb-md">Included amenities</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-md">
+            <div class="flex items-center gap-sm p-3 rounded-lg bg-cream-tint border border-sand">
+              <span class="material-symbols-outlined text-[20px]">wifi</span>
+              <span class="font-body text-body-md">Fiber WiFi (320 Mbps)</span>
+            </div>
+            <div class="flex items-center gap-sm p-3 rounded-lg bg-cream-tint border border-sand">
+              <span class="material-symbols-outlined text-[20px]">local_laundry_service</span>
+              <span class="font-body text-body-md">In-building laundry</span>
+            </div>
+            <div class="flex items-center gap-sm p-3 rounded-lg bg-cream-tint border border-sand">
+              <span class="material-symbols-outlined text-[20px]">shield</span>
+              <span class="font-body text-body-md">24/7 Keycard entry</span>
+            </div>
+            <div class="flex items-center gap-sm p-3 rounded-lg bg-cream-tint border border-sand">
+              <span class="material-symbols-outlined text-[20px]">desk</span>
+              <span class="font-body text-body-md">Quiet study lounge</span>
+            </div>
+            <div class="flex items-center gap-sm p-3 rounded-lg bg-cream-tint border border-sand">
+              <span class="material-symbols-outlined text-[20px]">pedal_bike</span>
+              <span class="font-body text-body-md">Covered bike storage</span>
+            </div>
+            <div class="flex items-center gap-sm p-3 rounded-lg bg-cream-tint border border-sand">
+              <span class="material-symbols-outlined text-[20px]">bolt</span>
+              <span class="font-body text-body-md">Backup power</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Available Rooms & Beds -->
+        <section class="bg-surface border border-sand rounded-lg p-lg">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mb-md">Available rooms &amp; beds</h2>
+          <div class="divide-y divide-sand border border-sand rounded-lg">
+            <div class="p-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div>
+                <div class="font-title text-title-md text-on-surface">2-Seater Shared Room</div>
+                <div class="font-body text-body-sm text-on-surface-muted">Attached bath · Study tables &amp; cupboards</div>
+              </div>
+              <div class="flex items-center gap-md">
+                <span id="room-shared-price" class="font-title text-title-md tabular-nums">PKR 16,500/mo</span>
+                <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Available</span>
+              </div>
+            </div>
+            <div class="p-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div>
+                <div class="font-title text-title-md text-on-surface">3-Seater Hostel Bed</div>
+                <div class="font-body text-body-sm text-on-surface-muted">UPS backup · Filtered water &amp; WiFi included</div>
+              </div>
+              <div class="flex items-center gap-md">
+                <span id="room-bed-price" class="font-title text-title-md tabular-nums">PKR 13,750/mo</span>
+                <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Available</span>
+              </div>
+            </div>
+            <div class="p-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm bg-cream-tint">
+              <div>
+                <div class="font-title text-title-md text-on-surface-muted">1-Seater Executive Private</div>
+                <div class="font-body text-body-sm text-on-surface-muted">Private bath &amp; AC option</div>
+              </div>
+              <div class="flex items-center gap-md">
+                <span id="room-single-price" class="font-title text-title-md tabular-nums text-on-surface-muted">PKR 24,000/mo</span>
+                <span class="px-3 py-1 rounded-full bg-sand text-on-sand font-label text-label-md">Limited</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Address Mini Map & House Rules -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Location</h2>
+            <div class="h-40 rounded-lg bg-cream-tint border border-sand flex items-center justify-center relative overflow-hidden">
+              <svg viewBox="0 0 320 160" class="w-full h-full" aria-label="Mini map">
+                <rect width="320" height="160" fill="#FDF7E7"></rect>
+                <path d="M0 50 H320 M0 110 H320 M90 0 V160 M220 0 V160" stroke="#DED0B6" stroke-width="1.5"></path>
+                <circle cx="155" cy="80" r="10" fill="#0A0A0A"></circle>
+              </svg>
+              <span id="prop-map-label" class="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-surface border border-sand font-label text-label-sm">3 min walk (0.2 km) to UOL</span>
+            </div>
+          </div>
+          <div class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">House rules</h2>
+            <ul class="flex flex-col gap-xs font-body text-body-md text-on-surface-muted">
+              <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-on-surface">bedtime</span> Quiet hours 10:30 PM – 7:00 AM</li>
+              <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-on-surface">smoke_free</span> Smoke-free building</li>
+              <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-on-surface">group</span> Overnight guests max 2 nights/week</li>
+              <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-on-surface">pets</span> No pets (service animals welcome)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Student Reviews -->
+        <section class="bg-surface border border-sand rounded-lg p-lg">
+          <div class="flex items-center justify-between mb-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Student reviews</h2>
+            <span class="font-label text-label-md tabular-nums">4.9 · 42 student stays</span>
+          </div>
+          <div class="flex flex-col gap-md divide-y divide-sand">
+            <div class="pt-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Bilal Ahmed · BSCS &#39;26</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Nov 2026</span>
+              </div>
+              <p id="review-1-body" class="font-body text-body-md text-on-surface-muted mt-xs">Clean rooms, reliable UPS backup during outages, and management responds quickly to maintenance requests.</p>
+            </div>
+            <div class="pt-md">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Ayesha Tariq · BBA &#39;26</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Oct 2026</span>
+              </div>
+              <p id="review-2-body" class="font-body text-body-md text-on-surface-muted mt-xs">Easy daily commute to campus gates with good WiFi and mess meals. Everything in the listing matched reality.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Right Card -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-lg">
+        <div class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+          <div>
+            <h2 id="prop-aside-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Interested in Fatima Girls Hostel?</h2>
+            <p id="prop-owner-sub" class="font-body text-body-sm text-on-surface-muted mt-xs">Tour in person or via live video near University of Lahore.</p>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <a id="prop-call-btn" href="tel:+923004123456" class="w-full py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg text-center inline-flex items-center justify-center gap-xs hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span id="prop-phone-label">Call +92 300 4123456</span>
+            </a>
+            <button id="request-visit-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 px-lg rounded-lg border border-sand bg-surface text-on-surface font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Request a visit</button>
+            <button id="message-owner-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-3 px-lg rounded-lg border border-sand bg-surface text-on-surface font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Message in website inbox</button>
+            <a href="../roommate-matching/RoommateMatching.html" class="w-full py-3 px-lg rounded-lg bg-sand text-on-sand font-label text-label-lg text-center hover:bg-sand-tint transition-colors duration-state-change">Find roommates for this place</a>
+          </div>
+
+          <!-- Cost-per-person Calculator -->
+          <div class="pt-md border-t border-sand flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Cost-per-person calculator</span>
+              <span id="calc-base-label" class="font-body text-body-sm text-on-surface-muted tabular-nums">Base PKR 64,000/mo</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" data-split="1" class="calc-btn flex-1 py-2 rounded-lg border border-sand bg-surface font-label text-label-md">1</button>
+              <button type="button" data-split="2" class="calc-btn flex-1 py-2 rounded-lg bg-primary text-on-primary font-label text-label-md">2</button>
+              <button type="button" data-split="3" class="calc-btn flex-1 py-2 rounded-lg border border-sand bg-surface font-label text-label-md">3</button>
+              <button type="button" data-split="4" class="calc-btn flex-1 py-2 rounded-lg border border-sand bg-surface font-label text-label-md">4</button>
+            </div>
+            <div class="p-md rounded-lg bg-cream-tint border border-sand flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-muted">Estimated per person</span>
+              <span id="calc-result" class="font-headline text-headline-md tabular-nums text-on-surface">PKR 32,000/mo</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Request Visit Modal -->
+  <dialog id="visit-dialog" class="rounded-lg border border-sand bg-surface text-on-surface p-lg w-full max-w-md backdrop:bg-primary/40">
+    <form id="visit-form" method="dialog" class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-sm text-on-surface">Request a visit</h3>
+        <button type="button" id="close-visit-dialog" aria-label="Close" class="w-8 h-8 rounded-full border border-sand flex items-center justify-center hover:bg-sand-tint">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <p id="visit-prop-label" class="font-body text-body-sm text-on-surface-muted">Fatima Girls Hostel · Tour with Hostel Management</p>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Preferred date &amp; time</span>
+        <input id="visit-datetime" type="text" value="Friday, Dec 5 · 4:00 PM" required class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Tour format</span>
+        <select id="visit-format" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+          <option>In-person tour</option>
+          <option>Live video walkthrough</option>
+        </select>
+      </label>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" id="cancel-visit-btn" class="px-md py-2.5 rounded-lg border border-sand font-label text-label-md hover:bg-sand-tint">Cancel</button>
+        <button type="submit" class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Confirm request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Message Owner Modal -->
+  <dialog id="message-dialog" class="rounded-lg border border-sand bg-surface text-on-surface p-lg w-full max-w-md backdrop:bg-primary/40">
+    <form id="message-form" method="dialog" class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h3 id="msg-dialog-title" class="font-headline text-headline-sm text-on-surface">Message hostel management</h3>
+        <button type="button" id="close-msg-dialog" aria-label="Close" class="w-8 h-8 rounded-full border border-sand flex items-center justify-center hover:bg-sand-tint">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Your message</span>
+        <textarea id="msg-body" rows="3" required placeholder="Hi, is a room available for this semester near UOL?" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md"></textarea>
+      </label>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" id="cancel-msg-btn" class="px-md py-2.5 rounded-lg border border-sand font-label text-label-md hover:bg-sand-tint">Cancel</button>
+        <button type="submit" class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Send message</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/uol_hostels.js"></script>
+  <script>
+    const propKey = new URLSearchParams(window.location.search).get('property') || 'fatima-girls-hostel';
+    const localMatch = (window.UOL_HOSTELS || []).find(h => h.slug === propKey) || (window.UOL_HOSTELS && window.UOL_HOSTELS[0]);
+    const prop = localMatch ? {
+      title: localMatch.title,
+      short: localMatch.title.split(' ').slice(0, 2).join(' '),
+      address: localMatch.address,
+      description: localMatch.description,
+      walk: localMatch.walk_label,
+      price: localMatch.monthly_rent,
+      suiteBase: localMatch.suite_base_rent || localMatch.monthly_rent * 2,
+      rating: `${localMatch.rating} (${localMatch.review_count} reviews)`,
+      img: localMatch.image_path,
+      owner: localMatch.owner_name,
+      phone: localMatch.owner_phone || '+92 300 4123456',
+    } : {
+      title: 'Fatima Girls Hostel',
+      short: 'Fatima Girls',
+      address: 'UOL Campus, Defence Road, Lahore',
+      walk: '3 min walk (0.2 km) to UOL',
+      price: 13750,
+      suiteBase: 27500,
+      rating: '4.1 (14 reviews)',
+      img: 'images/hostels/fatima-girls-hostel.jpg',
+      owner: 'Fatima Management',
+      phone: '+92 300 4123456',
+    };
+    let baseRent = prop.suiteBase;
+
+    function resolveImgPath(src) {
+      if (!src) return '../images/hostels/fatima-girls-hostel.jpg';
+      if (/^(https?:|data:|blob:)/i.test(src)) return src;
+      return '../' + src.replace(/^(\.\.\/)+/, '');
+    }
+
+    function applyPropertyData(p) {
+      baseRent = p.suiteBase;
+      document.getElementById('prop-breadcrumb').textContent = p.title;
+      document.getElementById('prop-title').textContent = (p.title || '').replace(/\s+/g, ' ').trim();
+      document.getElementById('prop-address').textContent = (p.address || '').replace(/\s+/g, ' ').trim();
+      const descEl = document.getElementById('prop-description');
+      if (descEl && p.description) descEl.textContent = p.description.replace(/\s+/g, ' ').trim();
+      document.getElementById('prop-map-label').textContent = p.walk;
+      document.getElementById('prop-price').innerHTML = `PKR ${Number(p.price).toLocaleString()}<span class="font-body text-body-md text-on-surface-muted">/mo</span>`;
+      document.getElementById('prop-rating').innerHTML = `<span class="material-symbols-outlined filled text-[16px]">star</span> ${p.rating}`;
+      document.getElementById('prop-hero-img').src = resolveImgPath(p.img);
+      document.getElementById('prop-aside-title').textContent = `Interested in ${p.short}?`;
+      const ownerSub = document.getElementById('prop-owner-sub');
+      if (ownerSub) ownerSub.textContent = `Managed by ${p.owner || 'Hostel Management'} · Call or message in inbox.`;
+      const phone = p.phone || '+92 300 4123456';
+      const callBtn = document.getElementById('prop-call-btn');
+      const phoneLbl = document.getElementById('prop-phone-label');
+      if (callBtn) callBtn.href = `tel:${phone.replace(/\s+/g, '')}`;
+      if (phoneLbl) phoneLbl.textContent = `Call ${phone}`;
+      const msgTitle = document.getElementById('msg-dialog-title');
+      if (msgTitle) msgTitle.textContent = `Message ${p.owner || 'Hostel Management'}`;
+      document.getElementById('visit-prop-label').textContent = `${p.title} · Tour with ${p.owner || 'Hostel Management'}`;
+      document.getElementById('calc-base-label').textContent = `Base PKR ${Number(baseRent).toLocaleString()}/mo`;
+      document.getElementById('calc-result').textContent = `PKR ${Math.round(baseRent / 2).toLocaleString()}/mo`;
+      const bedEl = document.getElementById('room-bed-price');
+      const sharedEl = document.getElementById('room-shared-price');
+      const singleEl = document.getElementById('room-single-price');
+      if (bedEl) bedEl.textContent = `PKR ${Number(p.price).toLocaleString()}/mo`;
+      if (sharedEl) sharedEl.textContent = `PKR ${Math.round(Number(p.price) * 1.2).toLocaleString()}/mo`;
+      if (singleEl) singleEl.textContent = `PKR ${Math.round(Number(p.price) * 1.75).toLocaleString()}/mo`;
+    }
+    applyPropertyData(prop);
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!window.SupabaseClient) return;
+      try {
+        const rows = await window.SupabaseClient.select('listings', `slug=eq.${encodeURIComponent(propKey)}&limit=1`);
+        if (rows && rows[0]) {
+          const r = rows[0];
+          prop.title = r.title;
+          prop.short = r.title.split(' ')[0];
+          prop.address = r.address;
+          prop.description = r.description || prop.description;
+          prop.walk = r.walk_label;
+          prop.price = r.monthly_rent;
+          prop.suiteBase = r.suite_base_rent || r.monthly_rent * 2;
+          prop.rating = `${r.rating} (${r.review_count} reviews)`;
+          prop.img = r.image_path;
+          prop.owner = r.owner_name;
+          prop.phone = r.owner_phone || '+92 300 4123456';
+          applyPropertyData(prop);
+        }
+      } catch (err) {
+        console.warn('ListingDetail Supabase fallback:', err);
+      }
+    });
+
+    const verBtn = document.getElementById('verified-toggle-btn');
+    const verDetails = document.getElementById('verified-details');
+    const verChev = document.getElementById('verified-chevron');
+    if (verBtn && verDetails && verChev) {
+      verBtn.addEventListener('click', () => {
+        const isOpen = !verDetails.classList.contains('hidden');
+        verDetails.classList.toggle('hidden', isOpen);
+        verBtn.setAttribute('aria-expanded', String(!isOpen));
+        verChev.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    }
+
+    const calcResult = document.getElementById('calc-result');
+    const calcBtns = document.querySelectorAll('.calc-btn');
+    calcBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const count = Number(btn.dataset.split);
+        calcResult.textContent = `PKR ${Math.round(baseRent / count).toLocaleString()}/mo`;
+        calcBtns.forEach(b => {
+          b.className = b === btn
+            ? 'calc-btn flex-1 py-2 rounded-lg bg-primary text-on-primary font-label text-label-md'
+            : 'calc-btn flex-1 py-2 rounded-lg border border-sand bg-surface font-label text-label-md';
+        });
+      });
+    });
+
+    const visitDialog = document.getElementById('visit-dialog');
+    const msgDialog = document.getElementById('message-dialog');
+    document.getElementById('request-visit-btn').addEventListener('click', () => visitDialog.showModal());
+    document.getElementById('close-visit-dialog').addEventListener('click', () => visitDialog.close());
+    document.getElementById('cancel-visit-btn').addEventListener('click', () => visitDialog.close());
+    document.getElementById('visit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const when = document.getElementById('visit-datetime').value.trim();
+      const fmt = document.getElementById('visit-format').value;
+      const curUser = window.NestMate ? window.NestMate.getCurrentUser() : null;
+      const studentName = curUser ? curUser.full_name : 'Student Guest';
+      if (window.SupabaseClient) {
+        try {
+          await window.SupabaseClient.insert('visit_requests', {
+            listing_slug: propKey,
+            listing_title: prop.title,
+            student_name: studentName,
+            scheduled_for: when,
+            tour_format: fmt,
+            status: 'Pending',
+          });
+        } catch (err) {
+          console.warn('Visit insert error:', err);
+        }
+      }
+      const st = window.NestMate.getState();
+      st.visits.unshift({ title: prop.title, detail: `${when} (${fmt})`, status: 'Pending' });
+      window.NestMate.saveState(st);
+      visitDialog.close();
+      window.NestMate.toast(`Visit saved to Supabase for ${prop.short}`);
+    });
+
+    document.getElementById('message-owner-btn').addEventListener('click', () => msgDialog.showModal());
+    document.getElementById('close-msg-dialog').addEventListener('click', () => msgDialog.close());
+    document.getElementById('cancel-msg-btn').addEventListener('click', () => msgDialog.close());
+    document.getElementById('message-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = document.getElementById('msg-body').value.trim();
+      const curUser = window.NestMate ? window.NestMate.getCurrentUser() : null;
+      const senderName = curUser ? curUser.full_name : 'Student Guest';
+      if (window.SupabaseClient) {
+        try {
+          await window.SupabaseClient.insert('messages', {
+            sender_name: senderName,
+            recipient_name: prop.owner || 'Hostel Management',
+            listing_title: prop.title,
+            body: text,
+            replied: false,
+          });
+        } catch (err) {
+          console.warn('Message insert error:', err);
+        }
+      }
+      const st = window.NestMate.getState();
+      st.messages.unshift({ sender: `To ${prop.owner || 'Hostel Management'} (${prop.short})`, time: 'Just now', text });
+      window.NestMate.saveState(st);
+      document.getElementById('msg-body').value = '';
+      msgDialog.close();
+      window.NestMate.toast('Message delivered to owner inbox');
+    });
+  </script>
+
+
+<script src="../assets/js/supabase.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — NestMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A0A0A',
+        'on-primary': '#FFFFFF',
+        'cream': '#FAEED1',
+        'on-cream': '#0A0A0A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0A0A0A',
+        'on-surface-muted': '#5C5648',
+        'sand': '#DED0B6',
+        'on-sand': '#0A0A0A',
+        'sand-tint': '#EFE6D5',
+        'on-sand-tint': '#0A0A0A',
+        'cream-tint': '#FDF7E7',
+        'on-cream-tint': '#0A0A0A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Global Navigation -->
+  <header class="bg-surface border-b border-sand sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-md md:px-xl h-16 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xl">
+        <a href="../index.html" class="flex items-center gap-sm text-on-surface">
+          <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_work</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../search-results/SearchResults.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Find Housing</a>
+          <a href="../roommate-matching/RoommateMatching.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Roommates</a>
+          <a href="../rent-splitting/RentSplittingDashboard.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Rent Split</a>
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-lg text-on-surface underline underline-offset-8 decoration-2 decoration-primary">Saved</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm md:gap-md">
+        <a href="../owner-dashboard/OwnerDashboard.html" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-2 rounded-lg bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">List Property</span>
+        </a>
+        <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-sand bg-surface text-on-surface flex items-center justify-center hover:bg-sand-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+        <a href="../onboarding/SignUpOnboarding.html" aria-label="Student profile" class="w-10 h-10 rounded-full border border-sand bg-sand-tint text-on-surface flex items-center justify-center font-label text-label-md hover:bg-sand transition-colors duration-state-change shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-xl py-xl flex flex-col gap-xl">
+    <!-- Greeting + Profile Completion Progress Bar -->
+    <section class="bg-surface border border-sand rounded-lg p-lg flex flex-col md:flex-row md:items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <div id="sd-avatar-badge" class="w-16 h-16 rounded-full bg-sand-tint border border-sand flex items-center justify-center font-headline text-headline-md text-on-surface shrink-0">NM</div>
+        <div>
+          <h1 id="sd-greeting" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome to NestMate</h1>
+          <p id="sd-subtitle" class="font-body text-body-md text-on-surface-muted">Sign in or create an account to save your personal profile</p>
+          <div id="sd-profile-actions" class="flex flex-wrap items-center gap-sm mt-xs">
+            <a id="sd-signin-cta" href="../onboarding/SignUpOnboarding.html" class="px-md py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Sign in / Sign up</a>
+            <button id="sd-edit-profile-btn" type="button" class="hidden px-md py-1.5 rounded-lg border border-sand bg-surface text-on-surface font-label text-label-md hover:bg-sand-tint">Edit profile</button>
+          </div>
+        </div>
+      </div>
+      <div class="w-full md:w-80 flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-on-surface">Profile completion</span>
+          <span id="sd-completion-pct" class="font-label text-label-md tabular-nums text-on-surface">40%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+          <div id="sd-completion-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 40%"></div>
+        </div>
+        <span id="sd-completion-hint" class="font-body text-body-sm text-on-surface-muted">Sign in and add your preferences to reach 100%</span>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+      <!-- Left 8 cols: Saved Listings & Upcoming Visits -->
+      <div class="lg:col-span-8 flex flex-col gap-xl">
+        <!-- Saved Listings -->
+        <section class="flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 id="saved-count-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-cream">Saved listings (2)</h2>
+            <a href="../search-results/SearchResults.html" class="font-label text-label-md text-on-surface underline underline-offset-4">Browse more</a>
+          </div>
+          <div id="saved-listings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <article class="bg-surface border border-sand rounded-lg overflow-hidden flex flex-col">
+              <div class="relative aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+                <img src="../images/hostels/fatima-girls-hostel.jpg" alt="Fatima Girls Hostel" class="absolute inset-0 w-full h-full object-cover">
+              </div>
+              <div class="p-md flex items-center justify-between">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface line-clamp-1">Fatima Girls Hostel</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted truncate">3 min walk · PKR 13,750/mo</p>
+                </div>
+                <a href="../listing-detail/ListingDetail.html?property=fatima-girls-hostel" class="px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md shrink-0">View</a>
+              </div>
+            </article>
+
+            <article class="bg-surface border border-sand rounded-lg overflow-hidden flex flex-col">
+              <div class="relative aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+                <img src="../images/hostels/khayaban-boys-hostel.jpg" alt="Khayaban Boys Hostel" class="absolute inset-0 w-full h-full object-cover">
+              </div>
+              <div class="p-md flex items-center justify-between">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface line-clamp-1">Khayaban Boys Hostel</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted truncate">5 min ride · PKR 12,000/mo</p>
+                </div>
+                <a href="../listing-detail/ListingDetail.html?property=khayaban-boys-hostel" class="px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md shrink-0">View</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Upcoming Visit Requests -->
+        <section class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Upcoming visit requests</h2>
+          <div id="visits-list" class="divide-y divide-sand">
+            <div class="py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div>
+                <div class="font-title text-title-md text-on-surface">Fatima Girls Hostel · Defence Rd</div>
+                <div class="font-body text-body-sm text-on-surface-muted">Thursday, Dec 4 · 3:30 PM (In-person tour with Fatima Management)</div>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Confirmed</span>
+            </div>
+            <div class="pt-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div>
+                <div class="font-title text-title-md text-on-surface">University View Girls Hostel · Gate 4</div>
+                <div class="font-body text-body-sm text-on-surface-muted">Saturday, Dec 6 · 11:00 AM (Video walkthrough)</div>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full bg-sand text-on-sand font-label text-label-md">Pending</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 4 cols: Rent Reminders, Roommate Requests, Messages -->
+      <aside class="lg:col-span-4 flex flex-col gap-lg">
+        <!-- Rent Due Reminders -->
+        <section class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Rent due reminder</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-sand text-on-sand font-label text-label-sm">Due in 3 days</span>
+          </div>
+          <div class="font-headline text-headline-md tabular-nums text-on-surface">PKR 6,800</div>
+          <p class="font-body text-body-sm text-on-surface-muted">Utilities &amp; internet share for UOL Defence Rd Suite 2B.</p>
+          <a href="../rent-splitting/RentSplittingDashboard.html" class="mt-xs w-full py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md text-center">Open rent ledger</a>
+        </section>
+
+        <!-- Roommate Requests -->
+        <section class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Roommate requests</h2>
+            <a href="../roommate-matching/RoommateMatching.html" class="font-label text-label-md underline">See all</a>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <img src="../images/avatar_priya.jpg" alt="Ayesha Tariq" class="w-10 h-10 rounded-full object-cover border border-sand">
+              <div>
+                <div class="font-label text-label-lg text-on-surface">Ayesha Tariq</div>
+                <div class="font-body text-body-sm text-on-surface-muted tabular-nums">94% compatibility</div>
+              </div>
+            </div>
+            <button id="sd-accept-btn" type="button" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-md">Accept</button>
+          </div>
+        </section>
+
+        <!-- Message Previews -->
+        <section class="bg-surface border border-sand rounded-lg p-lg flex flex-col gap-md">
+          <h2 class="font-title text-title-md text-on-surface">Messages</h2>
+          <div id="messages-list" class="flex flex-col gap-sm divide-y divide-sand">
+            <div class="pt-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface">Fatima Management (Owner)</span>
+                <span class="font-body text-body-sm text-on-surface-muted">2h ago</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted mt-xs">Thursday&#39;s hostel tour is confirmed at UOL Gate 4 branch…</p>
+            </div>
+            <div class="pt-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface">Hamza Raza</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Yesterday</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted mt-xs">Are we splitting the fiber internet bill equally this month?</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+
+  <!-- Edit Profile Modal -->
+  <dialog id="edit-profile-dialog" class="rounded-lg border border-sand bg-surface text-on-surface p-lg w-full max-w-md backdrop:bg-primary/40">
+    <form id="edit-profile-form" method="dialog" class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-sm text-on-surface">Edit your profile</h3>
+        <button type="button" id="close-edit-profile" aria-label="Close" class="w-8 h-8 rounded-full border border-sand flex items-center justify-center hover:bg-sand-tint">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Full name</span>
+        <input id="ep-name" type="text" required class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">University</span>
+        <select id="ep-university" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+          <option>University of Lahore (Defence Rd)</option>
+          <option>COMSATS University Lahore</option>
+          <option>Green International University</option>
+          <option>Superior University (Raiwind Rd)</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Department &amp; Year</span>
+        <input id="ep-dept" type="text" placeholder="BSCS · 5th Semester" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+      </label>
+      <div class="grid grid-cols-2 gap-sm">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">Sleep schedule</span>
+          <select id="ep-sleep" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+            <option value="Not set">Not set (skip matching)</option>
+            <option>Early bird (10 PM – 6 AM)</option>
+            <option>Balanced (11 PM – 7 AM)</option>
+            <option>Night owl (1 AM – 9 AM)</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">Move-in date</span>
+          <input id="ep-movein" type="text" placeholder="Jan 15, 2027" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+        </label>
+      </div>
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md">Set new password (optional)</span>
+        <input id="ep-new-password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Leave blank to keep current password" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+      </label>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" id="cancel-edit-profile" class="px-md py-2.5 rounded-lg border border-sand font-label text-label-md hover:bg-sand-tint">Cancel</button>
+        <button type="submit" class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/uol_hostels.js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    function renderStudentProfileUI() {
+      if (!window.NestMate) return;
+      const user = window.NestMate.getCurrentUser();
+      const avatarEl = document.getElementById('sd-avatar-badge');
+      const greetEl = document.getElementById('sd-greeting');
+      const subEl = document.getElementById('sd-subtitle');
+      const signInCta = document.getElementById('sd-signin-cta');
+      const editBtn = document.getElementById('sd-edit-profile-btn');
+      const pctEl = document.getElementById('sd-completion-pct');
+      const barEl = document.getElementById('sd-completion-bar');
+      const hintEl = document.getElementById('sd-completion-hint');
+
+      if (user) {
+        avatarEl.textContent = window.NestMate.getInitials(user.full_name);
+        greetEl.textContent = `Welcome back, ${user.full_name}`;
+        subEl.textContent = `${user.university} · ${user.department_year} (${user.email})`;
+        signInCta.classList.add('hidden');
+        editBtn.classList.remove('hidden');
+
+        const complete = Boolean(user.move_in_date && user.move_in_date.trim());
+        const pct = complete ? 100 : 85;
+        pctEl.textContent = `${pct}%`;
+        barEl.style.width = `${pct}%`;
+        hintEl.textContent = complete
+          ? `Move-in planned: ${user.move_in_date}`
+          : 'Add your move-in date in Edit profile to reach 100%';
+      } else {
+        avatarEl.textContent = 'NM';
+        greetEl.textContent = 'Welcome to NestMate';
+        subEl.textContent = 'Sign in or create an account to save your personal profile';
+        signInCta.classList.remove('hidden');
+        editBtn.classList.add('hidden');
+        pctEl.textContent = '40%';
+        barEl.style.width = '40%';
+        hintEl.textContent = 'Sign in and add your preferences to reach 100%';
+      }
+    }
+
+    const editDialog = document.getElementById('edit-profile-dialog');
+    document.getElementById('sd-edit-profile-btn').addEventListener('click', () => {
+      const user = window.NestMate.getCurrentUser();
+      if (!user) return;
+      document.getElementById('ep-name').value = user.full_name || '';
+      document.getElementById('ep-university').value = user.university || 'University of Lahore (Defence Rd)';
+      document.getElementById('ep-dept').value = user.department_year || '';
+      document.getElementById('ep-sleep').value = user.sleep_schedule || 'Balanced (11 PM – 7 AM)';
+      document.getElementById('ep-movein').value = user.move_in_date || '';
+      const pwEl = document.getElementById('ep-new-password');
+      if (pwEl) pwEl.value = '';
+      editDialog.showModal();
+    });
+    document.getElementById('close-edit-profile').addEventListener('click', () => editDialog.close());
+    document.getElementById('cancel-edit-profile').addEventListener('click', () => editDialog.close());
+    document.getElementById('edit-profile-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = window.NestMate.getCurrentUser();
+      if (!user) return;
+      const newPw = (document.getElementById('ep-new-password')?.value || '');
+      if (newPw && newPw.length < 6) {
+        window.NestMate.toast('New password must be at least 6 characters');
+        return;
+      }
+      const updated = {
+        ...user,
+        full_name: document.getElementById('ep-name').value.trim() || user.full_name,
+        university: document.getElementById('ep-university').value,
+        department_year: document.getElementById('ep-dept').value.trim() || user.department_year,
+        sleep_schedule: document.getElementById('ep-sleep').value,
+        move_in_date: document.getElementById('ep-movein').value.trim(),
+      };
+      try {
+        if (newPw && user.access_token && window.SupabaseClient) {
+          await window.SupabaseClient.updateUserPassword(user.access_token, newPw);
+        }
+        await window.NestMate.saveProfileToSupabase(updated);
+        renderStudentProfileUI();
+        editDialog.close();
+        window.NestMate.toast(newPw ? 'Profile & password updated!' : 'Profile updated in Supabase');
+      } catch (err) {
+        window.NestMate.toast(err.message || 'Updated locally (Supabase sync error)');
+        renderStudentProfileUI();
+        editDialog.close();
+      }
+    });
+
+    const acceptBtn = document.getElementById('sd-accept-btn');
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', async () => {
+        acceptBtn.textContent = 'Connected';
+        acceptBtn.className = 'px-3 py-1.5 rounded-full bg-sand text-on-sand font-label text-label-md';
+        if (window.SupabaseClient) {
+          try {
+            await window.SupabaseClient.update('roommates', 'name=eq.Ayesha%20Tariq', { status: 'connected' });
+          } catch (err) { console.warn('Accept roommate error:', err); }
+        }
+        if (window.NestMate) window.NestMate.toast('Accepted Ayesha Tariq’s roommate request');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderStudentProfileUI();
+      const cur = window.NestMate ? window.NestMate.getCurrentUser() : null;
+      if (cur && cur.email && window.NestMate) {
+        await window.NestMate.syncUserFromSupabase(cur.email);
+        renderStudentProfileUI();
+      }
+      const savedGrid = document.getElementById('saved-listings-grid');
+      const savedHeading = document.getElementById('saved-count-heading');
+      function renderSavedHostels(savedSlugs, pool) {
+        if (!savedGrid || !Array.isArray(pool)) return;
+        const matched = pool.filter(l => savedSlugs.includes(l.slug));
+        if (savedHeading) savedHeading.textContent = `Saved listings (${matched.length})`;
+        savedGrid.innerHTML = matched.length ? matched.map(item => `
+          <article class="bg-surface border border-sand rounded-lg overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/3] w-full overflow-hidden shrink-0 bg-cream-tint">
+              <img src="${window.NestMate ? window.NestMate.resolveImg(item.image_path) : '../' + item.image_path}" alt="${item.title.trim()}" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+            <div class="p-md flex items-center justify-between gap-sm">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-on-surface line-clamp-1">${item.title.trim()}</h3>
+                <p class="font-body text-body-sm text-on-surface-muted truncate">${item.walk_minutes} min · ${item.owner_phone || '+92 300 4123456'}</p>
+              </div>
+              <a href="../listing-detail/ListingDetail.html?property=${encodeURIComponent(item.slug)}" class="px-md py-2 rounded-lg bg-primary text-on-primary font-label text-label-md shrink-0">View</a>
+            </div>
+          </article>
+        `).join('') : '<div class="md:col-span-2 bg-surface border border-sand rounded-lg p-lg font-body text-body-md text-on-surface-muted">No saved listings yet. Tap the heart icon on any property in Find Housing.</div>';
+      }
+      if (window.NestMate && Array.isArray(window.UOL_HOSTELS)) {
+        renderSavedHostels(window.NestMate.getState().saved || [], window.UOL_HOSTELS);
+      }
+      if (!window.SupabaseClient) return;
+      try {
+        const [savedRows, listings, visits, messages, priyaRows] = await Promise.all([
+          window.SupabaseClient.select('saved_listings', 'select=listing_slug'),
+          window.SupabaseClient.select('listings', 'select=*'),
+          window.SupabaseClient.select('visit_requests', 'order=created_at.desc'),
+          window.SupabaseClient.select('messages', 'order=created_at.desc&limit=4'),
+          window.SupabaseClient.select('roommates', 'name=eq.Ayesha%20Tariq&limit=1'),
+        ]);
+
+        const savedSlugs = (savedRows || []).map(r => r.listing_slug);
+        renderSavedHostels(savedSlugs, listings);
+
+        const visitsList = document.getElementById('visits-list');
+        if (visitsList && Array.isArray(visits) && visits.length) {
+          visitsList.innerHTML = visits.map(v => `
+            <div class="py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div>
+                <div class="font-title text-title-md text-on-surface">${v.listing_title}</div>
+                <div class="font-body text-body-sm text-on-surface-muted">${v.scheduled_for} (${v.tour_format})</div>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full ${v.status === 'Confirmed' ? 'bg-primary text-on-primary' : 'bg-sand text-on-sand'} font-label text-label-md">${v.status}</span>
+            </div>
+          `).join('');
+        }
+
+        const msgsList = document.getElementById('messages-list');
+        if (msgsList && Array.isArray(messages) && messages.length) {
+          msgsList.innerHTML = messages.map(m => `
+            <div class="pt-xs pb-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface">${m.sender_name}</span>
+                <span class="font-body text-body-sm text-on-surface-muted">${m.listing_title}</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted mt-xs">${m.body}</p>
+            </div>
+          `).join('');
+        }
+
+        if (priyaRows && priyaRows[0] && priyaRows[0].status === 'connected' && acceptBtn) {
+          acceptBtn.textContent = 'Connected';
+          acceptBtn.className = 'px-3 py-1.5 rounded-full bg-sand text-on-sand font-label text-label-md';
+        }
+      } catch (err) {
+        console.warn('StudentDashboard Supabase sync fallback:', err);
+      }
+    });
+  </script>
+</body></html>
