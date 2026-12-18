@@ -1,93 +1,110 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In or Create Account — NestMate</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#0A0A0A',
-        'on-primary': '#FFFFFF',
-        'cream': '#FAEED1',
-        'on-cream': '#0A0A0A',
-        'surface': '#FFFFFF',
-        'on-surface': '#0A0A0A',
-        'on-surface-muted': '#5C5648',
-        'sand': '#DED0B6',
-        'on-sand': '#0A0A0A',
-        'sand-tint': '#EFE6D5',
-        'on-sand-tint': '#0A0A0A',
-        'cream-tint': '#FDF7E7',
-        'on-cream-tint': '#0A0A0A',
-        'error': '#BA1A1A',
-        'on-error': '#FFFFFF',
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0A0A0A',
+            'on-primary': '#FFFFFF',
+            'cream': '#FAEED1',
+            'on-cream': '#0A0A0A',
+            'surface': '#FFFFFF',
+            'on-surface': '#0A0A0A',
+            'on-surface-muted': '#5C5648',
+            'sand': '#DED0B6',
+            'on-sand': '#0A0A0A',
+            'sand-tint': '#EFE6D5',
+            'on-sand-tint': '#0A0A0A',
+            'cream-tint': '#FDF7E7',
+            'on-cream-tint': '#0A0A0A',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            '3xl': '64px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '240ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
       },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'headline': ['"Inter"', 'sans-serif'],
-        'title': ['"Inter"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
-        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
   <style>
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
   </style>
 </head>
+
 <body class="bg-cream text-on-cream font-body antialiased min-h-screen flex flex-col">
 
   <!-- Minimal Header -->
@@ -99,7 +116,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </span>
         <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">NestMate</span>
       </a>
-      <a href="../index.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Back to home</a>
+      <a href="../index.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Back to
+        home</a>
     </div>
   </header>
 
@@ -107,61 +125,127 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="w-full max-w-xl bg-surface border border-sand rounded-lg p-lg md:p-xl flex flex-col gap-lg">
 
       <!-- Active Session Banner (when already signed in) -->
-      <div id="signed-in-banner" class="hidden p-md rounded-lg bg-cream-tint border border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+      <div id="signed-in-banner"
+        class="hidden p-md rounded-lg bg-cream-tint border border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
         <div class="min-w-0">
           <div id="signed-in-label" class="font-label text-label-md text-on-surface truncate">Signed in</div>
-          <div class="font-body text-body-sm text-on-surface-muted">Want to type a new password manually? Update it below.</div>
+          <div class="font-body text-body-sm text-on-surface-muted">Want to type a new password manually? Update it
+            below.</div>
         </div>
         <div class="flex items-center gap-xs shrink-0">
-          <button id="banner-change-pw-btn" type="button" class="px-3 py-1.5 rounded-lg border border-sand bg-surface font-label text-label-sm hover:bg-sand-tint">Set password</button>
-          <a id="banner-dash-link" href="../student-dashboard/StudentDashboard.html" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm">Dashboard</a>
+          <button id="banner-change-pw-btn" type="button"
+            class="px-3 py-1.5 rounded-lg border border-sand bg-surface font-label text-label-sm hover:bg-sand-tint">Set
+            password</button>
+          <a id="banner-dash-link" href="../student-dashboard/StudentDashboard.html"
+            class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-sm">Dashboard</a>
         </div>
       </div>
 
       <!-- Auth Mode Switcher: Sign In vs New User Sign Up -->
-      <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-1 rounded-lg bg-cream-tint border border-sand gap-1">
-        <button id="mode-signin-btn" type="button" role="tab" aria-selected="true" class="py-2.5 px-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">Sign in</button>
-        <button id="mode-signup-btn" type="button" role="tab" aria-selected="false" class="py-2.5 px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">New user · Sign up</button>
+      <div role="tablist" aria-label="Authentication mode"
+        class="grid grid-cols-2 p-1 rounded-lg bg-cream-tint border border-sand gap-1">
+        <button id="mode-signin-btn" type="button" role="tab" aria-selected="true"
+          class="py-2.5 px-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">Sign
+          in</button>
+        <button id="mode-signup-btn" type="button" role="tab" aria-selected="false"
+          class="py-2.5 px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">New
+          user · Sign up</button>
       </div>
 
       <!-- SIGN IN PANEL -->
       <section id="signin-panel" class="flex flex-col gap-lg">
         <div>
-          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sign in to NestMate</h1>
-          <p id="signin-subtitle" class="font-body text-body-md text-on-surface-muted mt-xs">Sign in as a Student or Property Owner to open your dashboard.</p>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sign in to
+            NestMate</h1>
+          <p id="signin-subtitle" class="font-body text-body-md text-on-surface-muted mt-xs">Sign in as a Student or
+            Property Owner to open your dashboard.</p>
         </div>
 
         <!-- Sign-in Role Selector -->
-        <div role="tablist" aria-label="Sign in account type" class="grid grid-cols-2 p-1 rounded-lg bg-cream-tint border border-sand gap-1">
-          <button id="signin-role-student" type="button" role="tab" aria-selected="true" class="py-2.5 px-md rounded-md bg-primary text-on-primary font-label text-label-lg">I&#39;m a Student</button>
-          <button id="signin-role-owner" type="button" role="tab" aria-selected="false" class="py-2.5 px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg">I&#39;m a Property Owner</button>
+        <div role="tablist" aria-label="Sign in account type"
+          class="grid grid-cols-2 p-1 rounded-lg bg-cream-tint border border-sand gap-1">
+          <button id="signin-role-student" type="button" role="tab" aria-selected="true"
+            class="py-2.5 px-md rounded-md bg-primary text-on-primary font-label text-label-lg">I&#39;m a
+            Student</button>
+          <button id="signin-role-owner" type="button" role="tab" aria-selected="false"
+            class="py-2.5 px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg">I&#39;m
+            a Property Owner</button>
+        </div>
+
+        <!-- Sign-in Method Switcher: Password vs Email OTP -->
+        <div role="tablist" aria-label="Sign in method"
+          class="grid grid-cols-2 p-1 rounded-lg bg-surface border border-sand gap-1">
+          <button id="signin-method-password" type="button" role="tab" aria-selected="true"
+            class="py-2 px-sm rounded-md bg-sand-tint text-on-surface font-label text-label-md">Password</button>
+          <button id="signin-method-otp" type="button" role="tab" aria-selected="false"
+            class="py-2 px-sm rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-md inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mark_email_read</span>
+            <span>Email OTP</span>
+          </button>
         </div>
 
         <form id="signin-form" class="flex flex-col gap-md">
           <label class="flex flex-col gap-xs">
-            <span id="signin-email-label" class="font-label text-label-md text-on-surface">University email address</span>
-            <input id="signin-email" type="email" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@uol.edu.pk" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
-            <span id="signin-email-hint" class="font-body text-body-sm text-on-surface-muted">Students must sign in with a university email (.edu.pk / .edu).</span>
+            <span id="signin-email-label" class="font-label text-label-md text-on-surface">University email
+              address</span>
+            <input id="signin-email" type="email" required autocomplete="email" autocapitalize="none" autocorrect="off"
+              spellcheck="false" inputmode="email" placeholder="you@uol.edu.pk"
+              class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="signin-email-hint" class="font-body text-body-sm text-on-surface-muted">Students must sign in with
+              a university email (.edu.pk / .edu).</span>
           </label>
-          <div class="flex flex-col gap-xs">
+          <div id="signin-password-wrap" class="flex flex-col gap-xs">
             <div class="flex items-center justify-between gap-sm">
               <span class="font-label text-label-md text-on-surface">Password</span>
-              <button id="forgot-password-btn" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface underline underline-offset-4">Forgot password?</button>
+              <button id="forgot-password-btn" type="button"
+                class="font-label text-label-sm text-on-surface-muted hover:text-on-surface underline underline-offset-4">Forgot
+                password?</button>
             </div>
             <div class="relative flex items-center">
-              <input id="signin-password" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Enter your password" class="w-full px-md py-3 pr-11 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
-              <button type="button" data-toggle-pw="signin-password" aria-label="Show password" class="pw-toggle-btn absolute right-2 w-9 h-9 rounded-full flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+              <input id="signin-password" type="password" required autocomplete="current-password" autocapitalize="none"
+                autocorrect="off" spellcheck="false" placeholder="Enter your password"
+                class="w-full px-md py-3 pr-11 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" data-toggle-pw="signin-password" aria-label="Show password"
+                class="pw-toggle-btn absolute right-2 w-9 h-9 rounded-full flex items-center justify-center text-on-surface-muted hover:text-on-surface">
                 <span class="material-symbols-outlined text-[20px]">visibility</span>
               </button>
             </div>
           </div>
+
+          <!-- Email OTP Sign-in Code Step -->
+          <div id="signin-otp-wrap"
+            class="hidden flex flex-col gap-md p-md rounded-lg bg-cream-tint border border-sand">
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <div class="font-label text-label-md text-on-surface">Enter 6-digit login code</div>
+                <p id="signin-otp-sent-msg" class="font-body text-body-sm text-on-surface-muted mt-0.5">We sent a
+                  one-time verification code to your email.</p>
+              </div>
+              <button id="signin-otp-change-email" type="button"
+                class="font-label text-label-sm text-on-surface underline underline-offset-4 shrink-0">Change
+                email</button>
+            </div>
+            <input id="signin-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8"
+              placeholder="000000"
+              class="w-full px-md py-3 rounded-lg bg-surface border border-sand font-title text-title-md text-center tracking-[0.4em] tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-body text-body-sm text-on-surface-muted">Didn&#39;t receive the code?</span>
+              <button id="resend-signin-otp-btn" type="button"
+                class="font-label text-label-sm text-on-surface underline underline-offset-4 disabled:opacity-50 disabled:no-underline">Resend
+                code</button>
+            </div>
+          </div>
+
           <span id="signin-error" class="hidden font-body text-body-sm text-error">Invalid email or password.</span>
-          <button id="signin-submit-btn" type="submit" class="w-full py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Sign in as Student</button>
+          <button id="signin-submit-btn" type="submit"
+            class="w-full py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Sign
+            in as Student</button>
         </form>
 
         <div class="pt-md border-t border-sand flex items-center justify-between gap-sm">
           <span class="font-body text-body-sm text-on-surface-muted">First time on NestMate?</span>
-          <button id="switch-to-signup-link" type="button" class="font-label text-label-md text-on-surface underline underline-offset-4">Create a new account</button>
+          <button id="switch-to-signup-link" type="button"
+            class="font-label text-label-md text-on-surface underline underline-offset-4">Create a new account</button>
         </div>
       </section>
 
@@ -170,43 +254,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Progress Indicator -->
         <div class="flex flex-col gap-xs">
           <div class="flex items-center justify-between">
-            <span id="step-label" class="font-label text-label-md text-on-surface-muted">Step 1 of 3 · Account type</span>
+            <span id="step-label" class="font-label text-label-md text-on-surface-muted">Step 1 of 3 · Account
+              type</span>
             <span id="step-pct" class="font-label text-label-md tabular-nums text-on-surface">33%</span>
           </div>
           <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
-            <div id="step-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 33%"></div>
+            <div id="step-bar" class="h-full bg-primary rounded-full transition-all duration-state-change"
+              style="width: 33%"></div>
           </div>
         </div>
 
         <!-- Step 1: Role Toggle & Sign-up -->
         <div id="wizard-step-1" class="flex flex-col gap-lg">
           <div>
-            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create your NestMate account</h1>
-            <p class="font-body text-body-md text-on-surface-muted mt-xs">Set up your profile once to unlock tours, roommate matching, and rent splitting.</p>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create your
+              NestMate account</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-xs">Set up your profile once to unlock tours,
+              roommate matching, and rent splitting.</p>
           </div>
 
           <!-- Role Toggle -->
-          <div role="tablist" aria-label="Account role" class="grid grid-cols-2 p-1 rounded-lg bg-cream-tint border border-sand gap-1">
-            <button id="role-student" type="button" role="tab" aria-selected="true" class="py-2.5 px-md rounded-md bg-primary text-on-primary font-label text-label-lg">I&#39;m a Student</button>
-            <button id="role-owner" type="button" role="tab" aria-selected="false" class="py-2.5 px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg">I&#39;m a Property Owner</button>
+          <div role="tablist" aria-label="Account role"
+            class="grid grid-cols-2 p-1 rounded-lg bg-cream-tint border border-sand gap-1">
+            <button id="role-student" type="button" role="tab" aria-selected="true"
+              class="py-2.5 px-md rounded-md bg-primary text-on-primary font-label text-label-lg">I&#39;m a
+              Student</button>
+            <button id="role-owner" type="button" role="tab" aria-selected="false"
+              class="py-2.5 px-md rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-lg">I&#39;m
+              a Property Owner</button>
           </div>
 
           <!-- Student Fields -->
           <div id="student-fields" class="flex flex-col gap-md">
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">Full name</span>
-              <input id="student-name" type="text" placeholder="Awais Mughal" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <input id="student-name" type="text" placeholder="Awais Mughal"
+                class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
             </label>
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">University email address</span>
-              <input id="edu-email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@uol.edu.pk" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface-muted">Required: use your university email (e.g. @student.uol.edu.pk, @cuilahore.edu.pk, @giu.edu.pk, @superior.edu.pk).</span>
+              <input id="edu-email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off"
+                spellcheck="false" inputmode="email" placeholder="you@uol.edu.pk"
+                class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-muted">Required: use your university email (e.g.
+                @student.uol.edu.pk, @cuilahore.edu.pk, @giu.edu.pk, @superior.edu.pk).</span>
             </label>
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">Password</span>
               <div class="relative flex items-center">
-                <input id="student-password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Minimum 6 characters" class="w-full px-md py-3 pr-11 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
-                <button type="button" data-toggle-pw="student-password" aria-label="Show password" class="pw-toggle-btn absolute right-2 w-9 h-9 rounded-full flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                <input id="student-password" type="password" autocomplete="new-password" autocapitalize="none"
+                  autocorrect="off" spellcheck="false" placeholder="Minimum 6 characters"
+                  class="w-full px-md py-3 pr-11 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" data-toggle-pw="student-password" aria-label="Show password"
+                  class="pw-toggle-btn absolute right-2 w-9 h-9 rounded-full flex items-center justify-center text-on-surface-muted hover:text-on-surface">
                   <span class="material-symbols-outlined text-[20px]">visibility</span>
                 </button>
               </div>
@@ -217,47 +317,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="owner-fields" class="hidden flex flex-col gap-md">
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">Property owner or manager name</span>
-              <input id="owner-name" type="text" placeholder="Hostel Manager Name" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <input id="owner-name" type="text" placeholder="Hostel Manager Name"
+                class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
             </label>
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">Work email</span>
-              <input id="owner-email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="manager@hostel.pk" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <input id="owner-email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off"
+                spellcheck="false" inputmode="email" placeholder="manager@hostel.pk"
+                class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
             </label>
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">Password</span>
               <div class="relative flex items-center">
-                <input id="owner-password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Minimum 6 characters" class="w-full px-md py-3 pr-11 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
-                <button type="button" data-toggle-pw="owner-password" aria-label="Show password" class="pw-toggle-btn absolute right-2 w-9 h-9 rounded-full flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                <input id="owner-password" type="password" autocomplete="new-password" autocapitalize="none"
+                  autocorrect="off" spellcheck="false" placeholder="Minimum 6 characters"
+                  class="w-full px-md py-3 pr-11 rounded-lg bg-surface border border-sand font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" data-toggle-pw="owner-password" aria-label="Show password"
+                  class="pw-toggle-btn absolute right-2 w-9 h-9 rounded-full flex items-center justify-center text-on-surface-muted hover:text-on-surface">
                   <span class="material-symbols-outlined text-[20px]">visibility</span>
                 </button>
               </div>
             </label>
             <div class="flex flex-col gap-xs">
-              <span class="font-label text-label-md text-on-surface">Government ID upload (CNIC or passport picture)</span>
-              <label class="p-lg rounded-lg border border-dashed border-sand bg-cream-tint flex flex-col items-center justify-center gap-xs cursor-pointer hover:bg-sand-tint transition-colors duration-state-change">
-                <img id="id-preview-img" src="" alt="ID preview" class="hidden w-32 h-20 object-cover rounded-sm border border-sand mb-xs">
-                <span id="id-upload-icon" class="material-symbols-outlined text-[24px] text-on-surface">upload_file</span>
-                <span id="id-upload-label" class="font-label text-label-md text-on-surface">Upload CNIC or passport picture</span>
+              <span class="font-label text-label-md text-on-surface">Government ID upload (CNIC or passport
+                picture)</span>
+              <label
+                class="p-lg rounded-lg border border-dashed border-sand bg-cream-tint flex flex-col items-center justify-center gap-xs cursor-pointer hover:bg-sand-tint transition-colors duration-state-change">
+                <img id="id-preview-img" src="" alt="ID preview"
+                  class="hidden w-32 h-20 object-cover rounded-sm border border-sand mb-xs">
+                <span id="id-upload-icon"
+                  class="material-symbols-outlined text-[24px] text-on-surface">upload_file</span>
+                <span id="id-upload-label" class="font-label text-label-md text-on-surface">Upload CNIC or passport
+                  picture</span>
                 <span class="font-body text-body-sm text-on-surface-muted">JPG, PNG, WEBP, or PDF up to 10 MB</span>
                 <input id="owner-id-file" type="file" accept="image/*,.pdf" class="hidden">
               </label>
             </div>
           </div>
 
-          <span id="step1-error" class="hidden font-body text-body-sm text-error">Please enter your name, a valid email, and a password (at least 6 characters).</span>
-          <button id="next-to-2" type="button" class="w-full py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Continue to campus setup</button>
+          <span id="step1-error" class="hidden font-body text-body-sm text-error">Please enter your name, a valid email,
+            and a password (at least 6 characters).</span>
+          <button id="next-to-2" type="button"
+            class="w-full py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Continue
+            to campus setup</button>
         </div>
 
         <!-- Step 2: Campus & Housing Preferences -->
         <div id="wizard-step-2" class="hidden flex flex-col gap-lg">
           <div>
             <h2 class="font-headline text-headline-md text-on-surface">Where are you studying?</h2>
-            <p class="font-body text-body-md text-on-surface-muted mt-xs">We&#39;ll tailor listings and roommate matches to your campus.</p>
+            <p class="font-body text-body-md text-on-surface-muted mt-xs">We&#39;ll tailor listings and roommate matches
+              to your campus.</p>
           </div>
           <div class="flex flex-col gap-md">
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">University</span>
-              <select id="onb-university" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md">
+              <select id="onb-university"
+                class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md">
                 <option>University of Lahore (Defence Rd)</option>
                 <option>COMSATS University Lahore</option>
                 <option>Green International University</option>
@@ -266,11 +382,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">Department &amp; Year</span>
-              <input id="onb-dept" type="text" placeholder="BSCS · 5th Semester" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md">
+              <input id="onb-dept" type="text" placeholder="BSCS · 5th Semester"
+                class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md">
             </label>
             <label class="flex flex-col gap-xs">
               <span class="font-label text-label-md text-on-surface">Monthly housing budget</span>
-              <select id="onb-budget" class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md">
+              <select id="onb-budget"
+                class="px-md py-3 rounded-lg bg-surface border border-sand font-body text-body-md">
                 <option>PKR 10,000 – 18,000 / month</option>
                 <option>PKR 18,000 – 28,000 / month</option>
                 <option>PKR 28,000+ / month</option>
@@ -279,19 +397,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <span id="step2-error" class="hidden font-body text-body-sm text-error"></span>
           <div class="flex flex-wrap items-center gap-sm">
-            <button id="back-to-1" type="button" class="px-lg py-3 rounded-lg border border-sand bg-surface font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Back</button>
-            <button id="skip-step2-btn" type="button" class="px-lg py-3 rounded-lg bg-sand text-on-sand font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Skip &amp; create account</button>
-            <button id="next-to-3" type="button" class="flex-1 py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Add roommate preferences</button>
+            <button id="back-to-1" type="button"
+              class="px-lg py-3 rounded-lg border border-sand bg-surface font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Back</button>
+            <button id="skip-step2-btn" type="button"
+              class="px-lg py-3 rounded-lg bg-sand text-on-sand font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Skip
+              &amp; create account</button>
+            <button id="next-to-3" type="button"
+              class="flex-1 py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Add
+              roommate preferences</button>
           </div>
-          <p id="step2-skip-hint" class="font-body text-body-sm text-on-surface-muted">Roommate matching is completely optional — you can skip it now and add preferences later anytime.</p>
+          <p id="step2-skip-hint" class="font-body text-body-sm text-on-surface-muted">Roommate matching is completely
+            optional — you can skip it now and add preferences later anytime.</p>
         </div>
 
         <!-- Step 3: Lifestyle Quick Match (Optional) -->
         <div id="wizard-step-3" class="hidden flex flex-col gap-lg">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm mb-xs">Optional</span>
+            <span
+              class="inline-block px-2.5 py-0.5 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm mb-xs">Optional</span>
             <h2 class="font-headline text-headline-md text-on-surface">Roommate preferences</h2>
-            <p class="font-body text-body-md text-on-surface-muted mt-xs">Share a few habits if you want roommate suggestions, or skip to create your account.</p>
+            <p class="font-body text-body-md text-on-surface-muted mt-xs">Share a few habits if you want roommate
+              suggestions, or skip to create your account.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <label class="flex flex-col gap-xs">
@@ -313,47 +439,108 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <span id="signup-error" class="hidden font-body text-body-sm text-error"></span>
           <div class="flex flex-wrap items-center gap-sm">
-            <button id="back-to-2" type="button" class="px-lg py-3 rounded-lg border border-sand bg-surface font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Back</button>
-            <button id="skip-step3-btn" type="button" class="px-lg py-3 rounded-lg bg-sand text-on-sand font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Skip for now</button>
-            <button id="save-onboarding-btn" type="button" class="flex-1 py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg text-center hover:opacity-90">Save &amp; create account</button>
+            <button id="back-to-2" type="button"
+              class="px-lg py-3 rounded-lg border border-sand bg-surface font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Back</button>
+            <button id="skip-step3-btn" type="button"
+              class="px-lg py-3 rounded-lg bg-sand text-on-sand font-label text-label-lg hover:bg-sand-tint transition-colors duration-state-change">Skip
+              for now</button>
+            <button id="save-onboarding-btn" type="button"
+              class="flex-1 py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg text-center hover:opacity-90">Save
+              &amp; create account</button>
           </div>
+        </div>
+
+        <!-- Step 4: Email OTP Verification -->
+        <div id="wizard-step-otp" class="hidden flex flex-col gap-lg">
+          <div>
+            <span
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sand-tint text-on-sand-tint font-label text-label-sm mb-xs">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+              <span>Email Verification Required</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-on-surface">Verify your email address</h2>
+            <p id="signup-otp-subtitle" class="font-body text-body-md text-on-surface-muted mt-xs">We sent a 6-digit
+              verification code to your email. Enter it below to activate your NestMate account.</p>
+          </div>
+          <div class="p-md rounded-lg bg-cream-tint border border-sand flex flex-col gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">6-digit verification code</span>
+              <input id="signup-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8"
+                placeholder="000000"
+                class="w-full px-md py-3 rounded-lg bg-surface border border-sand font-title text-title-md text-center tracking-[0.4em] tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <div class="flex items-center justify-between gap-sm">
+              <button id="change-signup-email-btn" type="button"
+                class="font-label text-label-sm text-on-surface-muted hover:text-on-surface underline underline-offset-4">Use
+                a different email</button>
+              <button id="resend-signup-otp-btn" type="button"
+                class="font-label text-label-sm text-on-surface underline underline-offset-4 disabled:opacity-50 disabled:no-underline">Resend
+                code</button>
+            </div>
+          </div>
+          <span id="signup-otp-error" class="hidden font-body text-body-sm text-error"></span>
+          <button id="verify-signup-otp-btn" type="button"
+            class="w-full py-3 px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Verify
+            &amp; activate account</button>
         </div>
 
         <div class="pt-md border-t border-sand flex items-center justify-between gap-sm">
           <span class="font-body text-body-sm text-on-surface-muted">Already have an account?</span>
-          <button id="switch-to-signin-link" type="button" class="font-label text-label-md text-on-surface underline underline-offset-4">Sign in instead</button>
+          <button id="switch-to-signin-link" type="button"
+            class="font-label text-label-md text-on-surface underline underline-offset-4">Sign in instead</button>
         </div>
       </section>
     </div>
   </main>
 
   <!-- Forgot / Reset Password Dialog -->
-  <dialog id="reset-password-dialog" class="rounded-lg border border-sand bg-surface text-on-surface p-lg w-full max-w-md backdrop:bg-primary/40">
+  <dialog id="reset-password-dialog"
+    class="rounded-lg border border-sand bg-surface text-on-surface p-lg w-full max-w-md backdrop:bg-primary/40">
     <form id="reset-password-form" method="dialog" class="flex flex-col gap-md">
       <div class="flex items-center justify-between">
         <h3 id="reset-dialog-title" class="font-headline text-headline-sm text-on-surface">Reset your password</h3>
-        <button type="button" id="close-reset-dialog" aria-label="Close" class="w-8 h-8 rounded-full border border-sand flex items-center justify-center hover:bg-sand-tint">
+        <button type="button" id="close-reset-dialog" aria-label="Close"
+          class="w-8 h-8 rounded-full border border-sand flex items-center justify-center hover:bg-sand-tint">
           <span class="material-symbols-outlined text-[18px]">close</span>
         </button>
       </div>
       <div id="reset-request-fields" class="flex flex-col gap-md">
-        <p class="font-body text-body-sm text-on-surface-muted">Enter your registered email to receive a password reset link.</p>
+        <p class="font-body text-body-sm text-on-surface-muted">Enter your registered email to receive a 6-digit
+          password reset code.</p>
         <label class="flex flex-col gap-xs">
           <span class="font-label text-label-md">Email address</span>
-          <input id="reset-email-input" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@gmail.com" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+          <input id="reset-email-input" type="email" autocomplete="email" autocapitalize="none" autocorrect="off"
+            spellcheck="false" placeholder="you@uol.edu.pk"
+            class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+        </label>
+      </div>
+      <div id="reset-otp-fields" class="hidden flex flex-col gap-md">
+        <p id="reset-otp-subtitle" class="font-body text-body-sm text-on-surface-muted">Enter the 6-digit code sent to
+          your email.</p>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md">6-digit reset code</span>
+          <input id="reset-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8"
+            placeholder="000000"
+            class="px-md py-2.5 rounded-lg border border-sand bg-surface font-title text-title-md text-center tracking-[0.4em] tabular-nums">
         </label>
       </div>
       <div id="reset-newpw-fields" class="hidden flex flex-col gap-md">
-        <p class="font-body text-body-sm text-on-surface-muted">Choose a new password (minimum 6 characters) for your account.</p>
+        <p class="font-body text-body-sm text-on-surface-muted">Choose a new password (minimum 6 characters) for your
+          account.</p>
         <label class="flex flex-col gap-xs">
           <span class="font-label text-label-md">New password</span>
-          <input id="reset-newpw-input" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Minimum 6 characters" class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
+          <input id="reset-newpw-input" type="password" autocomplete="new-password" autocapitalize="none"
+            autocorrect="off" spellcheck="false" placeholder="Minimum 6 characters"
+            class="px-md py-2.5 rounded-lg border border-sand bg-surface font-body text-body-md">
         </label>
       </div>
       <span id="reset-msg" class="hidden font-body text-body-sm"></span>
       <div class="flex items-center justify-end gap-sm pt-sm">
-        <button type="button" id="cancel-reset-dialog" class="px-md py-2.5 rounded-lg border border-sand font-label text-label-md hover:bg-sand-tint">Cancel</button>
-        <button id="reset-submit-btn" type="submit" class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Send reset link</button>
+        <button type="button" id="cancel-reset-dialog"
+          class="px-md py-2.5 rounded-lg border border-sand font-label text-label-md hover:bg-sand-tint">Cancel</button>
+        <button id="reset-submit-btn" type="submit"
+          class="px-lg py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90">Send
+          reset link</button>
       </div>
     </form>
   </dialog>
@@ -398,21 +585,148 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setAuthMode('signup');
     }
 
+    // Shared Helpers
+    function sanitizeOtpDigits(val) {
+      return String(val || '').replace(/\D/g, '').slice(0, 8);
+    }
+
+    function wireOtpInput(el, onComplete) {
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const digits = sanitizeOtpDigits(el.value);
+        if (el.value !== digits) el.value = digits;
+        if (digits.length === 6 && typeof onComplete === 'function') {
+          onComplete();
+        }
+      });
+    }
+
+    function startResendCooldown(btn, seconds = 60) {
+      if (!btn) return;
+      if (btn._cooldownTimer) clearInterval(btn._cooldownTimer);
+      let remaining = seconds;
+      const update = () => {
+        if (remaining <= 0) {
+          clearInterval(btn._cooldownTimer);
+          btn._cooldownTimer = null;
+          btn.disabled = false;
+          btn.textContent = 'Resend code';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = `Resend in ${remaining}s`;
+        remaining -= 1;
+      };
+      update();
+      btn._cooldownTimer = setInterval(update, 1000);
+    }
+
+    async function finalizeAuthenticatedLogin(authRes, fallbackRole, email) {
+      const meta = (authRes.user && authRes.user.user_metadata) || {};
+      const rows = await window.SupabaseClient.select(
+        'onboarding_profiles',
+        `email=eq.${encodeURIComponent(email)}&limit=1`
+      );
+      const dbProfile = Array.isArray(rows) && rows[0] ? rows[0] : {};
+      const resolvedRole = dbProfile.role || meta.role || fallbackRole;
+      if (resolvedRole === 'student' && !isUniversityEmail(email)) {
+        throw new Error('Student accounts must sign in using a university email (.edu.pk / .edu).');
+      }
+
+      const mergedProfile = window.NestMate.setCurrentUser({
+        email,
+        full_name: dbProfile.full_name || meta.full_name || email.split('@')[0],
+        role: resolvedRole,
+        university: dbProfile.university || 'University of Lahore (Defence Rd)',
+        department_year: dbProfile.department_year || (resolvedRole === 'owner' ? 'Verified Property Owner' : 'UOL Student'),
+        budget_range: dbProfile.budget_range || (resolvedRole === 'owner' ? 'Owner Account' : 'PKR 10,000 – 18,000 / month'),
+        sleep_schedule: dbProfile.sleep_schedule || 'Not set',
+        cleanliness: dbProfile.cleanliness || 'Not set',
+        study_habit: dbProfile.study_habit || 'Not set',
+        move_in_date: dbProfile.move_in_date || '',
+        access_token: authRes.access_token || '',
+        refresh_token: authRes.refresh_token || '',
+        email_verified: true,
+      });
+
+      if (!dbProfile.email) {
+        await window.NestMate.saveProfileToSupabase(mergedProfile).catch(() => { });
+      }
+
+      window.NestMate.toast(`Signed in as ${mergedProfile.full_name} (${mergedProfile.role === 'owner' ? 'Property Owner' : 'Student'})`);
+      setTimeout(() => {
+        window.location.href = mergedProfile.role === 'owner'
+          ? '../owner-dashboard/OwnerDashboard.html'
+          : '../student-dashboard/StudentDashboard.html';
+      }, 350);
+    }
+
     // SIGN IN HANDLER
     const signInForm = document.getElementById('signin-form');
     const signInErr = document.getElementById('signin-error');
     const signInSubmitBtn = document.getElementById('signin-submit-btn');
     const signInRoleStudent = document.getElementById('signin-role-student');
     const signInRoleOwner = document.getElementById('signin-role-owner');
+    const signInMethodPassword = document.getElementById('signin-method-password');
+    const signInMethodOtp = document.getElementById('signin-method-otp');
+    const signInPasswordWrap = document.getElementById('signin-password-wrap');
+    const signInPasswordInput = document.getElementById('signin-password');
+    const signInOtpWrap = document.getElementById('signin-otp-wrap');
+    const signInOtpInput = document.getElementById('signin-otp-input');
+    const signInOtpSentMsg = document.getElementById('signin-otp-sent-msg');
+    const resendSignInOtpBtn = document.getElementById('resend-signin-otp-btn');
     const signInEmailInput = document.getElementById('signin-email');
     const signInSubtitle = document.getElementById('signin-subtitle');
     let signInRole = 'student';
+    let signInMethod = 'password'; // 'password' | 'otp'
+    let signInOtpSent = false;
 
     function isUniversityEmail(email) {
       const clean = String(email || '').trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) return false;
       const domain = clean.split('@')[1] || '';
       return /\.edu(\.[a-z]{2,})?$/.test(domain) || /\.ac\.[a-z]{2,}$/.test(domain);
+    }
+
+    function syncSignInButtonLabel() {
+      const roleWord = signInRole === 'owner' ? 'Property Owner' : 'Student';
+      if (signInMethod === 'otp') {
+        signInSubmitBtn.textContent = signInOtpSent ? `Verify OTP & sign in as ${roleWord}` : 'Send 6-digit login code';
+      } else {
+        signInSubmitBtn.textContent = `Sign in as ${roleWord}`;
+      }
+    }
+
+    function resetSignInOtpState() {
+      signInOtpSent = false;
+      signInOtpWrap.classList.add('hidden');
+      signInEmailInput.readOnly = false;
+      signInEmailInput.classList.remove('bg-cream-tint');
+      if (signInOtpInput) signInOtpInput.value = '';
+      syncSignInButtonLabel();
+    }
+
+    function setSignInMethod(method) {
+      signInMethod = method === 'otp' ? 'otp' : 'password';
+      const isOtp = signInMethod === 'otp';
+      signInMethodPassword.setAttribute('aria-selected', String(!isOtp));
+      signInMethodOtp.setAttribute('aria-selected', String(isOtp));
+      signInMethodPassword.className = !isOtp
+        ? 'py-2 px-sm rounded-md bg-sand-tint text-on-surface font-label text-label-md'
+        : 'py-2 px-sm rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-md';
+      signInMethodOtp.className = isOtp
+        ? 'py-2 px-sm rounded-md bg-sand-tint text-on-surface font-label text-label-md inline-flex items-center justify-center gap-1'
+        : 'py-2 px-sm rounded-md text-on-surface-muted hover:text-on-surface font-label text-label-md inline-flex items-center justify-center gap-1';
+
+      signInPasswordWrap.classList.toggle('hidden', isOtp);
+      signInPasswordInput.required = !isOtp;
+      signInErr.classList.add('hidden');
+      if (!isOtp) {
+        resetSignInOtpState();
+      } else {
+        signInOtpWrap.classList.toggle('hidden', !signInOtpSent);
+        syncSignInButtonLabel();
+      }
     }
 
     function setSignInRole(role) {
@@ -438,22 +752,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       signInSubtitle.textContent = isOwner
         ? 'Access your hostel listings, views, and student inquiries.'
         : 'Students must sign in with a university email (.edu.pk / .edu).';
-      signInSubmitBtn.textContent = isOwner ? 'Sign in as Property Owner' : 'Sign in as Student';
+      syncSignInButtonLabel();
     }
 
     signInRoleStudent.addEventListener('click', () => setSignInRole('student'));
     signInRoleOwner.addEventListener('click', () => setSignInRole('owner'));
+    signInMethodPassword.addEventListener('click', () => setSignInMethod('password'));
+    signInMethodOtp.addEventListener('click', () => setSignInMethod('otp'));
+    document.getElementById('signin-otp-change-email')?.addEventListener('click', () => {
+      resetSignInOtpState();
+      signInErr.classList.add('hidden');
+      signInEmailInput.focus();
+    });
+
+    wireOtpInput(signInOtpInput);
 
     if (new URLSearchParams(window.location.search).get('role') === 'owner') {
       setSignInRole('owner');
     }
 
+    async function sendSignInOtpCode(email) {
+      await window.SupabaseClient.sendEmailOtp(email, {
+        shouldCreateUser: false,
+        emailRedirectTo: window.location.href.split('#')[0].split('?')[0],
+      });
+      signInOtpSent = true;
+      signInEmailInput.readOnly = true;
+      signInEmailInput.classList.add('bg-cream-tint');
+      signInOtpSentMsg.textContent = `We sent a 6-digit login code to ${email}. Check your inbox & spam folder.`;
+      signInOtpWrap.classList.remove('hidden');
+      syncSignInButtonLabel();
+      startResendCooldown(resendSignInOtpBtn, 60);
+      setTimeout(() => signInOtpInput && signInOtpInput.focus(), 40);
+    }
+
+    resendSignInOtpBtn?.addEventListener('click', async () => {
+      signInErr.classList.add('hidden');
+      const email = signInEmailInput.value.trim().toLowerCase();
+      try {
+        await sendSignInOtpCode(email);
+        window.NestMate.toast(`New OTP sent to ${email}`);
+      } catch (err) {
+        signInErr.textContent = err.message === 'NO_ACCOUNT_FOR_OTP'
+          ? `No NestMate account found for "${email}". Click "Create a new account" to sign up first.`
+          : (err.message || 'Could not resend verification code.');
+        signInErr.classList.remove('hidden');
+      }
+    });
+
     signInForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       signInErr.classList.add('hidden');
       const email = signInEmailInput.value.trim().toLowerCase();
-      const password = document.getElementById('signin-password').value;
-      if (!email || !password) return;
+      if (!email) return;
 
       if (signInRole === 'student' && !isUniversityEmail(email)) {
         signInErr.textContent = 'Students must sign in with a university email (e.g. @student.uol.edu.pk, @cuilahore.edu.pk, @giu.edu.pk, or @superior.edu.pk).';
@@ -461,53 +812,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
 
+      if (signInMethod === 'otp') {
+        signInSubmitBtn.disabled = true;
+        signInSubmitBtn.textContent = signInOtpSent ? 'Verifying OTP...' : 'Sending 6-digit code...';
+        try {
+          if (!signInOtpSent) {
+            await sendSignInOtpCode(email);
+            window.NestMate.toast(`Login code sent to ${email}`);
+          } else {
+            const code = sanitizeOtpDigits(signInOtpInput.value);
+            const authRes = await window.SupabaseClient.verifyEmailOtp(email, code, 'email');
+            await finalizeAuthenticatedLogin(authRes, signInRole, email);
+            return;
+          }
+        } catch (err) {
+          signInErr.textContent = err.message === 'NO_ACCOUNT_FOR_OTP'
+            ? `No NestMate account found for "${email}". Click "Create a new account" to sign up first.`
+            : (err.message || 'Email OTP verification failed.');
+          signInErr.classList.remove('hidden');
+          if (signInOtpSent && signInOtpInput) {
+            signInOtpInput.value = '';
+            signInOtpInput.focus();
+          }
+        } finally {
+          signInSubmitBtn.disabled = false;
+          syncSignInButtonLabel();
+        }
+        return;
+      }
+
+      const password = signInPasswordInput.value;
+      if (!password) return;
+
       signInSubmitBtn.disabled = true;
       signInSubmitBtn.textContent = 'Signing in...';
 
       try {
         const authRes = await window.SupabaseClient.signIn(email, password);
-        const meta = (authRes.user && authRes.user.user_metadata) || {};
-
-        // Fetch full profile from onboarding_profiles
-        const rows = await window.SupabaseClient.select(
-          'onboarding_profiles',
-          `email=eq.${encodeURIComponent(email)}&limit=1`
-        );
-        const dbProfile = Array.isArray(rows) && rows[0] ? rows[0] : {};
-        const resolvedRole = dbProfile.role || meta.role || signInRole;
-        if (resolvedRole === 'student' && !isUniversityEmail(email)) {
-          throw new Error('Student accounts must sign in using a university email (.edu.pk / .edu).');
-        }
-
-        const mergedProfile = window.NestMate.setCurrentUser({
-          email,
-          full_name: dbProfile.full_name || meta.full_name || email.split('@')[0],
-          role: resolvedRole,
-          university: dbProfile.university || 'University of Lahore (Defence Rd)',
-          department_year: dbProfile.department_year || (resolvedRole === 'owner' ? 'Verified Property Owner' : 'UOL Student'),
-          budget_range: dbProfile.budget_range || (resolvedRole === 'owner' ? 'Owner Account' : 'PKR 10,000 – 18,000 / month'),
-          sleep_schedule: dbProfile.sleep_schedule || 'Not set',
-          cleanliness: dbProfile.cleanliness || 'Not set',
-          study_habit: dbProfile.study_habit || 'Not set',
-          move_in_date: dbProfile.move_in_date || '',
-          access_token: authRes.access_token || '',
-        });
-
-        // Ensure onboarding_profiles has a row for this user
-        if (!dbProfile.email) {
-          await window.NestMate.saveProfileToSupabase(mergedProfile).catch(() => {});
-        }
-
-        window.NestMate.toast(`Signed in as ${mergedProfile.full_name} (${mergedProfile.role === 'owner' ? 'Property Owner' : 'Student'})`);
-        setTimeout(() => {
-          window.location.href = mergedProfile.role === 'owner'
-            ? '../owner-dashboard/OwnerDashboard.html'
-            : '../student-dashboard/StudentDashboard.html';
-        }, 350);
+        await finalizeAuthenticatedLogin(authRes, signInRole, email);
       } catch (err) {
         const msg = err.message || 'Invalid login credentials';
         let displayMsg = msg;
-        if (msg.toLowerCase().includes('invalid')) {
+        if (msg.toLowerCase().includes('email not confirmed')) {
+          displayMsg = `Please verify ${email} with Email OTP first. Switch to the "Email OTP" tab above to sign in and verify.`;
+        } else if (msg.toLowerCase().includes('invalid')) {
           let emailRegistered = true;
           try {
             const checkRows = await window.SupabaseClient.select(
@@ -515,15 +863,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               `email=eq.${encodeURIComponent(email)}&limit=1`
             );
             emailRegistered = Array.isArray(checkRows) && checkRows.length > 0;
-          } catch (_) {}
+          } catch (_) { }
           displayMsg = emailRegistered
-            ? `Incorrect password for ${email}. Tap the eye icon to verify your password, or click "Forgot password?".`
+            ? `Incorrect password for ${email}. Tap the eye icon to verify, try "Email OTP", or click "Forgot password?".`
             : `No account found for "${email}". Double-check the email spelling or click "Create a new account".`;
         }
         signInErr.textContent = displayMsg;
         signInErr.classList.remove('hidden');
         signInSubmitBtn.disabled = false;
-        signInSubmitBtn.textContent = signInRole === 'owner' ? 'Sign in as Property Owner' : 'Sign in as Student';
+        syncSignInButtonLabel();
       }
     });
 
@@ -540,22 +888,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     });
 
-    // Forgot & Recovery Password Flow
+    // Forgot & Recovery Password Flow (Email OTP + Recovery Link)
     const resetDialog = document.getElementById('reset-password-dialog');
     const resetReqFields = document.getElementById('reset-request-fields');
+    const resetOtpFields = document.getElementById('reset-otp-fields');
+    const resetOtpSubtitle = document.getElementById('reset-otp-subtitle');
+    const resetOtpInput = document.getElementById('reset-otp-input');
     const resetNewPwFields = document.getElementById('reset-newpw-fields');
     const resetEmailInput = document.getElementById('reset-email-input');
     const resetNewPwInput = document.getElementById('reset-newpw-input');
     const resetMsg = document.getElementById('reset-msg');
     const resetSubmitBtn = document.getElementById('reset-submit-btn');
     let recoveryAccessToken = '';
+    let resetStage = 'email'; // 'email' | 'otp' | 'newpw'
+    let resetTargetEmail = '';
+
+    wireOtpInput(resetOtpInput);
+
+    function setResetStage(stage) {
+      resetStage = stage;
+      resetReqFields.classList.toggle('hidden', stage !== 'email');
+      resetOtpFields.classList.toggle('hidden', stage !== 'otp');
+      resetNewPwFields.classList.toggle('hidden', stage !== 'newpw');
+      if (stage === 'email') {
+        document.getElementById('reset-dialog-title').textContent = 'Reset your password';
+        resetSubmitBtn.textContent = 'Send reset code';
+      } else if (stage === 'otp') {
+        document.getElementById('reset-dialog-title').textContent = 'Verify reset code';
+        resetSubmitBtn.textContent = 'Verify code';
+        resetOtpSubtitle.textContent = `Enter the 6-digit reset code sent to ${resetTargetEmail}.`;
+      } else {
+        document.getElementById('reset-dialog-title').textContent = 'Set new password';
+        resetSubmitBtn.textContent = 'Save new password';
+      }
+    }
 
     document.getElementById('forgot-password-btn')?.addEventListener('click', () => {
       recoveryAccessToken = '';
-      resetReqFields.classList.remove('hidden');
-      resetNewPwFields.classList.add('hidden');
-      document.getElementById('reset-dialog-title').textContent = 'Reset your password';
-      resetSubmitBtn.textContent = 'Send reset link';
+      resetTargetEmail = '';
+      if (resetOtpInput) resetOtpInput.value = '';
+      if (resetNewPwInput) resetNewPwInput.value = '';
+      setResetStage('email');
       resetMsg.classList.add('hidden');
       if (resetEmailInput && signInEmailInput.value.trim()) {
         resetEmailInput.value = signInEmailInput.value.trim();
@@ -565,18 +938,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('close-reset-dialog')?.addEventListener('click', () => resetDialog.close());
     document.getElementById('cancel-reset-dialog')?.addEventListener('click', () => resetDialog.close());
 
-    // Handle active signed-in session banner + Supabase recovery hash redirect (#access_token=...&type=recovery)
-    (function checkRecoveryOrSession() {
+    // Handle active signed-in session banner + Supabase auth/recovery hash redirect
+    (async function checkRecoveryOrSession() {
       const hash = window.location.hash ? window.location.hash.slice(1) : '';
       const hp = hash ? new URLSearchParams(hash) : null;
-      if (hp && hp.get('type') === 'recovery' && hp.get('access_token')) {
+      if (hp && hp.get('error_description')) {
+        signInErr.textContent = decodeURIComponent(hp.get('error_description').replace(/\+/g, ' '));
+        signInErr.classList.remove('hidden');
+      } else if (hp && hp.get('type') === 'recovery' && hp.get('access_token')) {
         recoveryAccessToken = hp.get('access_token');
-        resetReqFields.classList.add('hidden');
-        resetNewPwFields.classList.remove('hidden');
-        document.getElementById('reset-dialog-title').textContent = 'Set new password';
-        resetSubmitBtn.textContent = 'Save new password';
+        setResetStage('newpw');
         resetMsg.classList.add('hidden');
         resetDialog.showModal();
+      } else if (hp && hp.get('access_token') && (hp.get('type') === 'magiclink' || hp.get('type') === 'signup' || hp.get('type') === 'email')) {
+        try {
+          const userObj = await window.SupabaseClient.getUser(hp.get('access_token'));
+          if (userObj && userObj.email) {
+            await finalizeAuthenticatedLogin(
+              { access_token: hp.get('access_token'), refresh_token: hp.get('refresh_token') || '', user: userObj },
+              signInRole,
+              userObj.email.toLowerCase()
+            );
+            return;
+          }
+        } catch (_) { }
       }
       const cur = window.NestMate && window.NestMate.getCurrentUser ? window.NestMate.getCurrentUser() : null;
       const banner = document.getElementById('signed-in-banner');
@@ -591,10 +976,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           chBtn.classList.toggle('hidden', !cur.access_token);
           chBtn.addEventListener('click', () => {
             recoveryAccessToken = cur.access_token || '';
-            resetReqFields.classList.add('hidden');
-            resetNewPwFields.classList.remove('hidden');
-            document.getElementById('reset-dialog-title').textContent = 'Set new password';
-            resetSubmitBtn.textContent = 'Save new password';
+            setResetStage('newpw');
             resetMsg.classList.add('hidden');
             resetDialog.showModal();
           });
@@ -607,7 +989,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       resetMsg.classList.add('hidden');
       resetSubmitBtn.disabled = true;
       try {
-        if (recoveryAccessToken) {
+        if (resetStage === 'newpw' && recoveryAccessToken) {
           const pw = resetNewPwInput.value;
           if (!pw || pw.length < 6) throw new Error('Password must be at least 6 characters.');
           await window.SupabaseClient.updateUserPassword(recoveryAccessToken, pw);
@@ -616,13 +998,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           resetMsg.classList.remove('hidden');
           if (window.NestMate) window.NestMate.toast('Password updated! Please sign in.');
           setTimeout(() => resetDialog.close(), 1200);
+        } else if (resetStage === 'otp') {
+          const code = sanitizeOtpDigits(resetOtpInput.value);
+          const verified = await window.SupabaseClient.verifyEmailOtp(resetTargetEmail, code, 'recovery');
+          if (!verified || !verified.access_token) throw new Error('Verification succeeded but no session token was returned.');
+          recoveryAccessToken = verified.access_token;
+          setResetStage('newpw');
+          resetMsg.className = 'font-body text-body-sm text-on-surface';
+          resetMsg.textContent = 'Email verified! Now choose a new password below.';
+          resetMsg.classList.remove('hidden');
         } else {
           const em = (resetEmailInput.value || '').trim().toLowerCase();
           if (!em || !em.includes('@')) throw new Error('Enter a valid email address.');
+          resetTargetEmail = em;
           await window.SupabaseClient.recoverPassword(em, window.location.href.split('#')[0].split('?')[0]);
+          setResetStage('otp');
           resetMsg.className = 'font-body text-body-sm text-on-surface';
-          resetMsg.textContent = `Password reset link sent to ${em}. Check your inbox & spam folder.`;
+          resetMsg.textContent = `6-digit reset code sent to ${em}. Check your inbox & spam folder.`;
           resetMsg.classList.remove('hidden');
+          setTimeout(() => resetOtpInput && resetOtpInput.focus(), 40);
         }
       } catch (err) {
         resetMsg.className = 'font-body text-body-sm text-error';
@@ -633,12 +1027,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     });
 
-    // SIGN UP WIZARD
+    // SIGN UP WIZARD WITH MANDATORY EMAIL OTP VERIFICATION
     const roleStudent = document.getElementById('role-student');
     const roleOwner = document.getElementById('role-owner');
     const studentFields = document.getElementById('student-fields');
     const ownerFields = document.getElementById('owner-fields');
     let activeRole = 'student';
+    let pendingSignUp = null;
 
     const nextTo2Btn = document.getElementById('next-to-2');
     const nextTo3Btn = document.getElementById('next-to-3');
@@ -646,13 +1041,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const skipStep3Btn = document.getElementById('skip-step3-btn');
     const step2Hint = document.getElementById('step2-skip-hint');
 
+    const steps = [
+      document.getElementById('wizard-step-1'),
+      document.getElementById('wizard-step-2'),
+      document.getElementById('wizard-step-3'),
+      document.getElementById('wizard-step-otp')
+    ];
+    const stepLabel = document.getElementById('step-label');
+    const stepPct = document.getElementById('step-pct');
+    const stepBar = document.getElementById('step-bar');
+    const labels = [
+      'Step 1 of 3 · Account type',
+      'Step 2 of 3 · Campus setup',
+      'Step 3 of 3 · Roommate matching (optional)',
+      'Email OTP Verification · Final step'
+    ];
+    const pcts = ['33%', '66%', '90%', '100%'];
+
+    function goToStep(idx) {
+      steps.forEach((s, i) => s && s.classList.toggle('hidden', i !== idx));
+      stepLabel.textContent = labels[idx];
+      stepPct.textContent = pcts[idx];
+      stepBar.style.width = pcts[idx];
+    }
+
     function syncRoleUI() {
       const isOwner = activeRole === 'owner';
-      nextTo2Btn.textContent = isOwner ? 'Create owner account' : 'Continue to campus setup';
+      nextTo2Btn.textContent = isOwner ? 'Verify email & create owner account' : 'Continue to campus setup';
       if (isOwner) {
-        stepLabel.textContent = 'Step 1 of 1 · Owner verification';
-        stepPct.textContent = '100%';
-        stepBar.style.width = '100%';
+        stepLabel.textContent = 'Step 1 of 2 · Owner verification';
+        stepPct.textContent = '50%';
+        stepBar.style.width = '50%';
       } else {
         stepLabel.textContent = labels[0];
         stepPct.textContent = pcts[0];
@@ -700,24 +1119,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
-    const steps = [
-      document.getElementById('wizard-step-1'),
-      document.getElementById('wizard-step-2'),
-      document.getElementById('wizard-step-3')
-    ];
-    const stepLabel = document.getElementById('step-label');
-    const stepPct = document.getElementById('step-pct');
-    const stepBar = document.getElementById('step-bar');
-    const labels = ['Step 1 of 3 · Account type', 'Step 2 of 3 · Campus setup', 'Step 3 of 3 · Roommate matching (optional)'];
-    const pcts = ['33%', '66%', '100%'];
-
-    function goToStep(idx) {
-      steps.forEach((s, i) => s.classList.toggle('hidden', i !== idx));
-      stepLabel.textContent = labels[idx];
-      stepPct.textContent = pcts[idx];
-      stepBar.style.width = pcts[idx];
-    }
-
     const step1Err = document.getElementById('step1-error');
     nextTo2Btn.addEventListener('click', () => {
       const name = activeRole === 'student'
@@ -747,7 +1148,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         step1Err.classList.add('hidden');
-        completeSignUp(false, nextTo2Btn, step1Err);
+        startSignUpOtpVerification(false, nextTo2Btn, step1Err);
         return;
       }
       step1Err.classList.add('hidden');
@@ -760,8 +1161,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const signUpBtn = document.getElementById('save-onboarding-btn');
     const signUpErr = document.getElementById('signup-error');
     const step2Err = document.getElementById('step2-error');
+    const signUpOtpInput = document.getElementById('signup-otp-input');
+    const signUpOtpErr = document.getElementById('signup-otp-error');
+    const signUpOtpSubtitle = document.getElementById('signup-otp-subtitle');
+    const verifySignUpOtpBtn = document.getElementById('verify-signup-otp-btn');
+    const resendSignUpOtpBtn = document.getElementById('resend-signup-otp-btn');
 
-    async function completeSignUp(includeRoommatePrefs, triggerBtn, errorEl) {
+    wireOtpInput(signUpOtpInput);
+
+    async function startSignUpOtpVerification(includeRoommatePrefs, triggerBtn, errorEl) {
       errorEl.classList.add('hidden');
       const fullName = activeRole === 'student'
         ? document.getElementById('student-name').value.trim()
@@ -781,56 +1189,162 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const origText = triggerBtn.textContent;
       triggerBtn.disabled = true;
-      triggerBtn.textContent = 'Creating account...';
+      triggerBtn.textContent = 'Sending verification code...';
 
       try {
-        let accessToken = '';
+        // Prevent duplicate onboarding overwrite if profile already exists
         try {
-          const authData = await window.SupabaseClient.signUp(email, pass, { full_name: fullName, role: activeRole });
-          accessToken = authData.access_token || (authData.session && authData.session.access_token) || '';
-        } catch (authErr) {
-          if ((authErr.message || '').toLowerCase().includes('already')) {
-            const loginData = await window.SupabaseClient.signIn(email, pass);
-            accessToken = loginData.access_token || '';
-          } else {
-            throw authErr;
+          const existing = await window.SupabaseClient.select(
+            'onboarding_profiles',
+            `email=eq.${encodeURIComponent(email)}&limit=1`
+          );
+          if (Array.isArray(existing) && existing.length > 0) {
+            throw new Error(`An account already exists for ${email}. Please switch to "Sign in" and use Password or Email OTP.`);
           }
+        } catch (checkErr) {
+          if ((checkErr.message || '').includes('An account already exists')) throw checkErr;
         }
 
-        const profile = {
+        await window.SupabaseClient.sendEmailOtp(email, {
+          shouldCreateUser: true,
+          data: { full_name: fullName, role: activeRole },
+          emailRedirectTo: window.location.href.split('#')[0].split('?')[0],
+        });
+
+        pendingSignUp = {
+          includeRoommatePrefs,
           role: activeRole,
           full_name: fullName,
           email,
+          password: pass,
           university: activeRole === 'owner' ? 'University of Lahore (Defence Rd)' : document.getElementById('onb-university').value,
           department_year: activeRole === 'owner' ? 'Verified Property Owner' : (document.getElementById('onb-dept').value.trim() || 'UOL Student'),
           budget_range: activeRole === 'owner' ? 'Owner Account' : document.getElementById('onb-budget').value,
           sleep_schedule: includeRoommatePrefs ? document.getElementById('onb-sleep').value : 'Not set',
           cleanliness: includeRoommatePrefs ? document.getElementById('onb-clean').value : 'Not set',
           study_habit: includeRoommatePrefs ? 'Quiet evenings' : 'Not set',
-          access_token: accessToken,
         };
 
-        await window.NestMate.saveProfileToSupabase(profile);
-        window.NestMate.toast(
-          includeRoommatePrefs
-            ? `Welcome, ${fullName}! Account & roommate preferences saved.`
-            : `Welcome, ${fullName}! Account created.`
-        );
-        setTimeout(() => {
-          window.location.href = activeRole === 'owner'
-            ? '../owner-dashboard/OwnerDashboard.html'
-            : '../student-dashboard/StudentDashboard.html';
-        }, 350);
+        signUpOtpSubtitle.textContent = `We sent a 6-digit verification code to ${email}. Enter it below to verify your email and activate your account.`;
+        signUpOtpErr.classList.add('hidden');
+        if (signUpOtpInput) signUpOtpInput.value = '';
+        goToStep(3);
+        startResendCooldown(resendSignUpOtpBtn, 60);
+        window.NestMate.toast(`Verification code sent to ${email}`);
+        setTimeout(() => signUpOtpInput && signUpOtpInput.focus(), 40);
       } catch (err) {
-        errorEl.textContent = err.message || 'Could not create account. Please try again.';
+        errorEl.textContent = err.message || 'Could not send verification email. Please try again.';
         errorEl.classList.remove('hidden');
+      } finally {
         triggerBtn.disabled = false;
         triggerBtn.textContent = origText;
       }
     }
 
-    skipStep2Btn.addEventListener('click', () => completeSignUp(false, skipStep2Btn, step2Err));
-    skipStep3Btn.addEventListener('click', () => completeSignUp(false, skipStep3Btn, signUpErr));
-    signUpBtn.addEventListener('click', () => completeSignUp(true, signUpBtn, signUpErr));
+    document.getElementById('change-signup-email-btn')?.addEventListener('click', () => {
+      pendingSignUp = null;
+      signUpOtpErr.classList.add('hidden');
+      goToStep(0);
+      syncRoleUI();
+    });
+
+    resendSignUpOtpBtn?.addEventListener('click', async () => {
+      if (!pendingSignUp) return;
+      signUpOtpErr.classList.add('hidden');
+      try {
+        await window.SupabaseClient.sendEmailOtp(pendingSignUp.email, {
+          shouldCreateUser: true,
+          data: { full_name: pendingSignUp.full_name, role: pendingSignUp.role },
+          emailRedirectTo: window.location.href.split('#')[0].split('?')[0],
+        });
+        startResendCooldown(resendSignUpOtpBtn, 60);
+        window.NestMate.toast(`New verification code sent to ${pendingSignUp.email}`);
+      } catch (err) {
+        signUpOtpErr.textContent = err.message || 'Could not resend verification code.';
+        signUpOtpErr.classList.remove('hidden');
+      }
+    });
+
+    verifySignUpOtpBtn?.addEventListener('click', async () => {
+      if (!pendingSignUp) return;
+      signUpOtpErr.classList.add('hidden');
+      const code = sanitizeOtpDigits(signUpOtpInput ? signUpOtpInput.value : '');
+      const origText = verifySignUpOtpBtn.textContent;
+      verifySignUpOtpBtn.disabled = true;
+      verifySignUpOtpBtn.textContent = 'Verifying code...';
+
+      try {
+        const verified = await window.SupabaseClient.verifyEmailOtp(pendingSignUp.email, code, 'email');
+        const accessToken = verified.access_token || '';
+        const refreshToken = verified.refresh_token || '';
+        if (!accessToken) {
+          throw new Error('Verification succeeded but no session token was returned.');
+        }
+
+        // Bind password and verified metadata strictly AFTER OTP verification succeeds
+        await window.SupabaseClient.updateUser(accessToken, {
+          password: pendingSignUp.password,
+          data: {
+            full_name: pendingSignUp.full_name,
+            role: pendingSignUp.role,
+            email_otp_verified: true,
+          },
+        });
+
+        const profile = {
+          role: pendingSignUp.role,
+          full_name: pendingSignUp.full_name,
+          email: pendingSignUp.email,
+          university: pendingSignUp.university,
+          department_year: pendingSignUp.department_year,
+          budget_range: pendingSignUp.budget_range,
+          sleep_schedule: pendingSignUp.sleep_schedule,
+          cleanliness: pendingSignUp.cleanliness,
+          study_habit: pendingSignUp.study_habit,
+          access_token: accessToken,
+          refresh_token: refreshToken,
+          email_verified: true,
+        };
+
+        await window.NestMate.saveProfileToSupabase(profile);
+        const createdRole = pendingSignUp.role;
+        const createdName = pendingSignUp.full_name;
+        const withPrefs = pendingSignUp.includeRoommatePrefs;
+        pendingSignUp = null;
+
+        window.NestMate.toast(
+          withPrefs
+            ? `Email verified! Welcome, ${createdName} — roommate preferences saved.`
+            : `Email verified! Welcome, ${createdName}.`
+        );
+        setTimeout(() => {
+          window.location.href = createdRole === 'owner'
+            ? '../owner-dashboard/OwnerDashboard.html'
+            : '../student-dashboard/StudentDashboard.html';
+        }, 350);
+      } catch (err) {
+        signUpOtpErr.textContent = err.message || 'Verification failed. Please check the 6-digit code and try again.';
+        signUpOtpErr.classList.remove('hidden');
+        if (signUpOtpInput) {
+          signUpOtpInput.value = '';
+          signUpOtpInput.focus();
+        }
+        verifySignUpOtpBtn.disabled = false;
+        verifySignUpOtpBtn.textContent = origText;
+      }
+    });
+
+    signUpOtpInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        verifySignUpOtpBtn?.click();
+      }
+    });
+
+    skipStep2Btn.addEventListener('click', () => startSignUpOtpVerification(false, skipStep2Btn, step2Err));
+    skipStep3Btn.addEventListener('click', () => startSignUpOtpVerification(false, skipStep3Btn, signUpErr));
+    signUpBtn.addEventListener('click', () => startSignUpOtpVerification(true, signUpBtn, signUpErr));
   </script>
-</body></html>
+</body>
+
+</html>

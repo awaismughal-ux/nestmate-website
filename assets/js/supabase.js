@@ -91,6 +91,112 @@
       }
       return attempt.data;
     },
+    async sendEmailOtp(email, options = {}) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        throw new Error('Please enter a valid email address.');
+      }
+      const qs = options.emailRedirectTo
+        ? `?redirect_to=${encodeURIComponent(options.emailRedirectTo)}`
+        : '';
+      const payload = {
+        email: cleanEmail,
+        create_user: options.shouldCreateUser !== false,
+      };
+      if (options.data && typeof options.data === 'object') {
+        payload.data = options.data;
+      }
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/otp${qs}`, {
+        method: 'POST',
+        headers: buildHeaders(),
+        body: JSON.stringify(payload),
+      });
+      const text = await res.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (_) { }
+      if (!res.ok) {
+        const rawMsg = data.msg || data.error_description || data.message || 'Could not send verification code';
+        if (res.status === 429 || /rate limit|security purposes|only request this after/i.test(rawMsg)) {
+          throw new Error('Too many code requests. Please wait 60 seconds and try again.');
+        }
+        if (/signups not allowed/i.test(rawMsg)) {
+          throw new Error('NO_ACCOUNT_FOR_OTP');
+        }
+        throw new Error(rawMsg);
+      }
+      return data;
+    },
+    async verifyEmailOtp(email, token, type = 'email') {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const cleanToken = String(token || '').replace(/\s+/g, '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        throw new Error('Invalid email address.');
+      }
+      if (!/^\d{6,8}$/.test(cleanToken)) {
+        throw new Error('Enter the 6-digit verification code sent to your email.');
+      }
+      const tryVerify = async (verifyType) => {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+          method: 'POST',
+          headers: buildHeaders(),
+          body: JSON.stringify({
+            email: cleanEmail,
+            token: cleanToken,
+            type: verifyType,
+          }),
+        });
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch (_) { }
+        return { ok: res.ok, status: res.status, data };
+      };
+      let attempt = await tryVerify(type);
+      if (!attempt.ok && type === 'email') {
+        for (const fallbackType of ['magiclink', 'signup']) {
+          const alt = await tryVerify(fallbackType);
+          if (alt.ok) {
+            attempt = alt;
+            break;
+          }
+        }
+      }
+      if (!attempt.ok) {
+        const d = attempt.data || {};
+        const rawMsg = d.msg || d.error_description || d.message || 'Invalid or expired verification code.';
+        if (/expired|invalid/i.test(rawMsg)) {
+          throw new Error('Invalid or expired verification code. Please check the code or request a new one.');
+        }
+        throw new Error(rawMsg);
+      }
+      return attempt.data;
+    },
+    async refreshSession(refreshToken) {
+      if (!refreshToken) throw new Error('Missing refresh token');
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: buildHeaders(),
+        body: JSON.stringify({ refresh_token: refreshToken }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.msg || data.error_description || 'Could not refresh session');
+      return data;
+    },
+    async signOutSession(accessToken) {
+      if (!accessToken) return;
+      try {
+        await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+      } catch (_) { }
+    },
     async recoverPassword(email, redirectTo) {
       const cleanEmail = String(email || '').trim().toLowerCase();
       const qs = redirectTo ? `?redirect_to=${encodeURIComponent(redirectTo)}` : '';
@@ -101,10 +207,16 @@
       });
       const text = await res.text();
       const data = text ? JSON.parse(text) : {};
-      if (!res.ok) throw new Error(data.msg || data.error_description || data.message || 'Could not send reset email');
+      if (!res.ok) {
+        const rawMsg = data.msg || data.error_description || data.message || 'Could not send reset email';
+        if (res.status === 429 || /rate limit|only request this after/i.test(rawMsg)) {
+          throw new Error('Please wait 60 seconds before requesting another reset code.');
+        }
+        throw new Error(rawMsg);
+      }
       return data;
     },
-    async updateUserPassword(accessToken, newPassword) {
+    async updateUser(accessToken, attributes = {}) {
       const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
         method: 'PUT',
         headers: {
@@ -112,11 +224,14 @@
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ password: newPassword }),
+        body: JSON.stringify(attributes),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.msg || data.error_description || data.message || 'Password update failed');
+      if (!res.ok) throw new Error(data.msg || data.error_description || data.message || 'Account update failed');
       return data;
+    },
+    async updateUserPassword(accessToken, newPassword) {
+      return this.updateUser(accessToken, { password: newPassword });
     },
     async getUser(accessToken) {
       const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {

@@ -57,6 +57,8 @@
         study_habit: profile.study_habit || 'Quiet evenings',
         move_in_date: profile.move_in_date || '',
         access_token: profile.access_token || '',
+        refresh_token: profile.refresh_token || '',
+        email_verified: Boolean(profile.email_verified),
         signed_in: true,
       };
       try {
@@ -103,6 +105,10 @@
       return savedLocal;
     },
     signOut(redirect = true) {
+      const cur = this.getCurrentUser();
+      if (cur && cur.access_token && window.SupabaseClient && typeof window.SupabaseClient.signOutSession === 'function') {
+        window.SupabaseClient.signOutSession(cur.access_token);
+      }
       try {
         localStorage.removeItem(AUTH_KEY);
       } catch (_) {}
